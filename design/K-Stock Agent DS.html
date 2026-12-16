@@ -1,0 +1,1684 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K-Stock Agent · 트레이딩 디자인 시스템 v1.0</title>
+<style id="sys">
+/* ════════════════════════════════════════════════════════════════════════
+   K-STOCK AGENT · DESIGN SYSTEM  v1.0
+   단일 <style> 블록 · 외부 리소스 0 · 컴포넌트는 토큰만 참조
+   순서: 1 토큰(라이트) · 2 다크 · 3 베이스 · 4 레이아웃 · 5 컴포넌트
+   ════════════════════════════════════════════════════════════════════════ */
+
+/* ────────────────────────────────────────────────────────────────────────
+   1. 토큰 · 라이트
+   ──────────────────────────────────────────────────────────────────────── */
+:root{
+  color-scheme: light;
+
+  /* 표면 — cool-slate(색상 250, 채도 ≤ .004). 의미색이 바탕에 먹히지 않게 중성은 차갑게 */
+  --bg:           #f3f5f7;   /* 앱 바탕 */
+  --panel:        #ffffff;   /* 카드·대화 표면 */
+  --panel-2:      #edeff1;   /* 카드 헤더·행 hover·사용자 턴 */
+  --panel-3:      #f7f8fa;   /* 입력 필드·눌린 면 */
+  --line:         #d3d7dc;   /* 기본 구분선·테두리 */
+  --line-soft:    #e6e9ec;   /* 표 행 hairline, 카드 내부 구분 */
+  --line-strong:  #c7cdd3;   /* 표 헤더 하단, 스크롤바 썸 */
+  --row-alt:      #f8f9fa;   /* 긴 표 짝수행 (행 추적용) */
+  --code-bg:      #f1f3f5;   /* 코드 블록·인라인 코드 */
+
+  /* 글자 — ink 17.1:1 · dim 6.8:1 · faint 5.3:1 (panel 기준) */
+  --ink:          #181c21;   /* 본문·숫자 */
+  --ink-dim:      #565b62;   /* 라벨·보조 설명 */
+  --ink-faint:    #686c72;   /* 3차 메타(시각·소요시간·종목코드) */
+  --ink-inv:      #ffffff;   /* 어두운 면 위 글자 */
+
+  /* 의미색 — 모두 panel 위 5.5:1 이상. 색은 보조, 부호·기호가 1차 */
+  --accent:       #076b6f;   /* 조작(버튼·링크·활성 탭). 청록 — 파랑(--down)과 분리 */
+  --accent-hover: #005f63;   /* accent hover/active */
+  --accent-bg:    #e1f6f7;   /* accent 계열 옅은 면 */
+  --accent-line:  #a7dddf;   /* accent 계열 테두리 */
+  --accent-ring:  #d0edee;   /* 포커스 링(3px) */
+  --on-accent:    #ffffff;   /* accent 채움 위 글자 */
+
+  --ok:           #2f7442;   /* 연결됨·성공·개장 */
+  --ok-bg:        #e7f6e9;
+  --ok-line:      #b8dcbe;
+
+  --warn:         #8f5d04;   /* 주의·DRY-RUN·설정 불일치 */
+  --warn-bg:      #fcefdf;
+  --warn-line:    #e8ccaa;
+
+  --bad:          #6e4454;   /* 실패·오류. hue 355 · 저채도(Δh 329° from --up) */
+  --bad-bg:       #fcf3f6;   /* 극히 옅게 — 핑크로 보이면 실패가 '경고'로 읽힌다 */
+  --bad-line:     #ead9df;
+
+  --danger:       #842a23;   /* 실주문 배너 채움(솔리드) */
+  --danger-hover: #6c0910;
+  --on-danger:    #ffffff;   /* 흰 글자 9.0:1 (danger) / 12.5:1 (hover) */
+
+  /* 시장 방향 — 한국 관례. 상승=빨강, 하락=파랑. 절대 반전 금지 */
+  --up:           #ba2a31;   /* 상승·매수우위. 두 색 대비를 6.0:1로 맞춤 */
+  --down:         #2460b7;   /* 하락·매도우위 */
+
+  /* 타이포 — Pretendard 우선, 없으면 OS 한글 폰트로 자연 강등 */
+  --font-ui:  "Pretendard", Pretendard, "Pretendard Variable", -apple-system,
+              BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic",
+              "맑은 고딕", "Noto Sans KR", "Segoe UI", sans-serif;
+  --font-mono: "SFMono-Regular", "D2Coding", Menlo, Consolas,
+               "Liberation Mono", "Courier New", monospace;
+  --font-num: var(--font-ui);   /* 숫자는 가변폭 본문 + tabular(고정폭 숫자) */
+  --fs-11: .6875rem;  /* 태그·표 헤더·who — 11px */
+  --fs-12: .75rem;    /* 보조 본문·도구 행·표 셀 — 12px */
+  --fs-13: .8125rem;  /* 기본 본문·마크다운 — 13px */
+  --fs-14: .875rem;   /* 강조 본문·h3 — 14px */
+  --fs-16: 1rem;      /* 카드 제목·섹션 */
+  --fs-19: 1.1875rem;
+  --fs-24: 1.5rem;    /* 지표 큰 숫자 */
+  --fs-30: 1.875rem;  /* 총평가금액 등 최상위 숫자 */
+  --lh-tight: 1.28;   /* 제목 */
+  --lh-num: 1.22;     /* 큰 숫자 */
+  --lh-body: 1.55;    /* 한글 본문 — 영문보다 넉넉히 */
+  --lh-md: 1.68;      /* 마크다운 문단 */
+  --fw-reg: 400;
+  --fw-med: 500;
+  --fw-semi: 600;
+  --fw-bold: 700;
+  --ls-tight: -.012em;  /* 큰 숫자·제목 */
+  --ls-wide: .06em;     /* 대문자 라벨 */
+
+  /* 간격 — 2px 하위 스텝 포함. 조밀한 표를 위해 4의 배수만 쓰지 않는다 */
+  --sp-1: 2px;   --sp-2: 4px;   --sp-3: 6px;   --sp-4: 8px;
+  --sp-5: 10px;  --sp-6: 12px;  --sp-7: 16px;  --sp-8: 20px;
+  --sp-9: 24px;  --sp-10: 32px; --sp-11: 40px; --sp-12: 56px;
+  --pad-card: var(--sp-6);      /* 카드 본문 여백 */
+  --pad-cell-y: 5px;            /* 표 셀 세로 */
+  --pad-cell-x: 9px;            /* 표 셀 가로 */
+  --gap-turn: var(--sp-6);      /* 턴 사이 */
+
+  /* 반경 — 데이터 표면은 날카롭게. 6px를 넘기지 않는다 */
+  --r-1: 2px;    /* 태그·인라인 코드 */
+  --r-2: 3px;    /* 버튼·입력·칩·카드 */
+  --r-3: 4px;    /* 큰 카드·배너 */
+  --r-4: 6px;    /* 오버레이 */
+  --r-full: 999px; /* 점(dot) 전용 */
+
+  /* 높이 — 밀도 기준선 */
+  --hdr-h: 52px;
+  --h-ctl: 26px;   /* 버튼·셀렉트 */
+  --h-chip: 20px;
+  --h-row: 27px;   /* 표·도구 행 리듬 */
+  --w-panel: 340px; /* 우측 패널(≥1400px) */
+
+  /* 그림자 — 경계는 선이 담당. 그림자는 띄운 면에만, 3단계면 충분 */
+  --shadow-1: 0 1px 1px rgba(16,20,24,.04);
+  --shadow-2: 0 3px 10px -4px rgba(16,20,24,.16);
+  --shadow-3: 0 14px 34px -14px rgba(16,20,24,.28);
+
+  /* z-index — 층은 5개면 끝난다 */
+  --z-sticky: 10;   /* 표 헤더 */
+  --z-hdr: 100;     /* 상단 바 */
+  --z-panel: 200;   /* 드롭다운·툴팁 */
+  --z-overlay: 300; /* 모달 */
+  --z-toast: 400;
+
+  /* 전환 — 상태 변화만. 장식 없음 */
+  --t-1: 90ms;
+  --t-2: 160ms;
+  --t-3: 280ms;
+  --ease: cubic-bezier(.2,.7,.3,1);
+  --spin-dur: 900ms;
+}
+
+/* ────────────────────────────────────────────────────────────────────────
+   2. 토큰 · 다크
+   라이트의 반전이 아니다: 바탕은 더 어둡게, 의미색은 L↑ C↓ (저휘도에서
+   채도를 유지하면 번들거린다), 옅은 면은 별도로 어둡게 설계했다.
+   두 블록은 값이 동일해야 한다 — 수정 시 함께 고칠 것.
+   ──────────────────────────────────────────────────────────────────────── */
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+
+    --bg:           #101214;   /* 순흑이 아닌 짙은 청회색 — 몇 시간 띄워도 경계가 남는다 */
+    --panel:        #191b1e;   /* 바탕보다 한 단계 위 */
+    --panel-2:      #222629;
+    --panel-3:      #15181b;
+    --line:         #32363a;
+    --line-soft:    #272a2e;
+    --line-strong:  #43484e;
+    --row-alt:      #1d2024;
+    --code-bg:      #14171a;
+
+    --ink:          #e7eaed;   /* 14.2:1 */
+    --ink-dim:      #9fa4a9;   /* 6.8:1 */
+    --ink-faint:    #898e94;   /* 5.2:1 */
+    --ink-inv:      #101214;
+
+    --accent:       #72c6ca;   /* 8.7:1 */
+    --accent-hover: #93dbdf;
+    --accent-bg:    #182b2c;
+    --accent-line:  #1e4c4e;
+    --accent-ring:  #163f41;
+    --on-accent:    #0d1c1d;   /* 어두운 글자를 얹는 청록 — 흰색은 2.0:1로 실패 */
+
+    --ok:           #7ac38a;
+    --ok-bg:        #1b2b1f;
+    --ok-line:      #2a4d32;
+
+    --warn:         #e1b466;
+    --warn-bg:      #2f2516;
+    --warn-line:    #55401d;
+
+    --bad:          #be96a6;
+    --bad-bg:       #251e20;
+    --bad-line:     #3b2f34;
+
+    --danger:       #b64340;   /* panel 대비 3.17:1 — 배너가 면으로 보이는 하한 */
+    --danger-hover: #bd4845;
+    --on-danger:    #ffffff;
+
+    --up:           #f67c7b;   /* 6.5:1 — 라이트보다 밝게, 채도는 낮춰 번들임 방지 */
+    --down:         #77aff7;   /* 7.6:1 — 상승과 하락의 명도차를 줄여 동등하게 읽히게 */
+
+    --shadow-1: 0 1px 1px rgba(0,0,0,.35);
+    --shadow-2: 0 3px 12px -4px rgba(0,0,0,.55);
+    --shadow-3: 0 16px 40px -16px rgba(0,0,0,.7);
+  }
+}
+/* 수동 다크 토글 — 위 블록과 값 동일 */
+:root[data-theme="dark"]{
+  color-scheme: dark;
+
+  --bg:           #101214;
+  --panel:        #191b1e;
+  --panel-2:      #222629;
+  --panel-3:      #15181b;
+  --line:         #32363a;
+  --line-soft:    #272a2e;
+  --line-strong:  #43484e;
+  --row-alt:      #1d2024;
+  --code-bg:      #14171a;
+
+  --ink:          #e7eaed;
+  --ink-dim:      #9fa4a9;
+  --ink-faint:    #898e94;
+  --ink-inv:      #101214;
+
+  --accent:       #72c6ca;
+  --accent-hover: #93dbdf;
+  --accent-bg:    #182b2c;
+  --accent-line:  #1e4c4e;
+  --accent-ring:  #163f41;
+  --on-accent:    #0d1c1d;
+
+  --ok:           #7ac38a;
+  --ok-bg:        #1b2b1f;
+  --ok-line:      #2a4d32;
+
+  --warn:         #e1b466;
+  --warn-bg:      #2f2516;
+  --warn-line:    #55401d;
+
+  --bad:          #be96a6;
+  --bad-bg:       #251e20;
+  --bad-line:     #3b2f34;
+
+  --danger:       #b64340;
+  --danger-hover: #bd4845;
+  --on-danger:    #ffffff;
+
+  --up:           #f67c7b;
+  --down:         #77aff7;
+
+  --shadow-1: 0 1px 1px rgba(0,0,0,.35);
+  --shadow-2: 0 3px 12px -4px rgba(0,0,0,.55);
+  --shadow-3: 0 16px 40px -16px rgba(0,0,0,.7);
+}
+
+/* ────────────────────────────────────────────────────────────────────────
+   3. 베이스
+   ──────────────────────────────────────────────────────────────────────── */
+*,*::before,*::after{ box-sizing: border-box; }
+html{ -webkit-text-size-adjust: 100%; }
+body{
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: var(--fs-13);
+  line-height: var(--lh-body);
+  overflow-x: hidden;                 /* 가로 스크롤은 표 컨테이너가 담당 */
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+::selection{ background: var(--accent-bg); color: var(--ink); }
+:focus-visible{
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--r-1);
+}
+/* 숫자는 언제나 고정폭 숫자 — 열이 흔들리면 표를 못 읽는다 */
+body{ font-variant-numeric: tabular-nums; }
+code,pre,kbd,samp{ font-variant-numeric: normal; }
+hr{ border: 0; border-top: 1px solid var(--line); margin: var(--sp-5) 0; }
+::placeholder{ color: var(--ink-faint); opacity: 1; }
+
+/* 스크롤바 — 좁고 조용하게 */
+*{ scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+::-webkit-scrollbar{ width: 9px; height: 9px; }
+::-webkit-scrollbar-track{ background: transparent; }
+::-webkit-scrollbar-thumb{ background: var(--line-strong); border-radius: var(--r-full); }
+::-webkit-scrollbar-thumb:hover{ background: var(--ink-faint); }
+
+/* 유틸 */
+.muted{ color: var(--ink-dim); }
+.faint{ color: var(--ink-faint); }
+.up{ color: var(--up); }
+.down{ color: var(--down); }
+.num{ font-variant-numeric: tabular-nums; }
+.mono{ font-family: var(--font-mono); }
+.spacer{ flex: 1 1 auto; min-width: 0; }
+.sr-only{
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.arw{ font-size: .82em; }   /* ▲▼ — 색이 아니라 기호가 1차 신호 */
+.scrollx{ overflow-x: auto; overscroll-behavior-x: contain; }
+.scrolly{ overflow-y: auto; overscroll-behavior-y: contain; }
+
+/* ────────────────────────────────────────────────────────────────────────
+   4. 레이아웃
+   ──────────────────────────────────────────────────────────────────────── */
+.app{ display: flex; flex-direction: column; height: 100dvh; overflow: hidden; }
+
+header.hdr{
+  position: sticky; top: 0; z-index: var(--z-hdr);
+  display: flex; align-items: center; gap: var(--sp-4);
+  height: var(--hdr-h); flex: none;
+  padding: 0 var(--sp-6);
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  box-shadow: var(--shadow-1);
+}
+.hdr .brand{
+  display: flex; align-items: baseline; gap: var(--sp-3);
+  font-size: var(--fs-14); font-weight: var(--fw-semi);
+  letter-spacing: var(--ls-tight); white-space: nowrap;
+}
+.hdr .mark{
+  width: 17px; height: 17px; flex: none;
+  display: grid; place-items: center;
+  border-radius: var(--r-1);
+  background: var(--ink); color: var(--bg);
+  font-family: var(--font-mono); font-size: 9px;
+  font-weight: var(--fw-bold); letter-spacing: -.02em;
+}
+.hdr .brand .env{
+  font-family: var(--font-mono); font-size: var(--fs-11);
+  font-weight: var(--fw-med); letter-spacing: var(--ls-wide);
+  text-transform: uppercase; color: var(--ink-faint);
+}
+.hdr .acct{
+  font-family: var(--font-mono); font-size: var(--fs-11);
+  color: var(--ink-faint); letter-spacing: .02em;
+}
+.hdr .sep{ width: 1px; height: 18px; background: var(--line); flex: none; }
+.hdr .model{
+  font-family: var(--font-mono); font-size: var(--fs-11);
+  color: var(--ink-dim); max-width: 22ch;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+/* 주문 권한은 상단 가장자리에도 상시 표시 — 칩이 스크롤로 밀려도 상태가 남는다 */
+[data-orders="dry"]  .hdr{ box-shadow: var(--shadow-1), inset 0 -2px 0 var(--warn); }
+[data-orders="live"] .hdr{ box-shadow: var(--shadow-1), inset 0 -2px 0 var(--danger); }
+
+.layout{
+  display: grid; grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-5);
+  padding: var(--sp-5) var(--sp-6) var(--sp-6);
+  flex: 1 1 auto; min-height: 0;
+  width: 100%; max-width: 2000px; margin: 0 auto;
+  align-items: stretch;
+}
+.layout > .main{
+  display: flex; flex-direction: column; min-width: 0; min-height: 0;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--r-3);
+  overflow: hidden;
+}
+.layout > .side{
+  display: flex; flex-direction: column; gap: var(--sp-4);
+  min-width: 0; min-height: 0;
+  overflow-y: auto; overscroll-behavior-y: contain;
+}
+@media (min-width: 1000px){
+  .layout{ grid-template-columns: minmax(0, 1fr) 300px; }
+}
+@media (min-width: 1400px){
+  .layout{ grid-template-columns: minmax(0, 1fr) var(--w-panel); gap: var(--sp-6); }
+}
+@media (max-width: 640px){
+  .layout{ padding: var(--sp-3); gap: var(--sp-3); }
+  header.hdr{ gap: var(--sp-3); padding: 0 var(--sp-4); overflow-x: auto; }
+}
+
+/* 대화 스크롤 영역 */
+.body{
+  flex: 1 1 auto; min-height: 0;
+  overflow-y: auto; overscroll-behavior-y: contain;
+  padding: var(--sp-5) var(--sp-6);
+  display: flex; flex-direction: column;
+  gap: var(--gap-turn);
+  scroll-padding-bottom: var(--sp-8);
+}
+/* 카드는 내용만큼만 — flex 압축 방지(표·카드가 잘려 보이는 원인) */
+.body > *, .layout > .side > *{ flex: 0 0 auto; }
+
+/* 카드 */
+.card{
+  display: flex; flex-direction: column; min-width: 0;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--r-3);
+  overflow: hidden;
+}
+.card > h2{
+  display: flex; align-items: center; gap: var(--sp-4);
+  margin: 0; height: 34px; flex: none;
+  padding: 0 var(--sp-4) 0 var(--sp-5);
+  font-size: var(--fs-12); font-weight: var(--fw-semi);
+  letter-spacing: .015em; color: var(--ink);
+  border-bottom: 1px solid var(--line-soft);
+  background: var(--panel);
+}
+.card > h2 .meta{
+  font-family: var(--font-mono); font-size: var(--fs-11);
+  font-weight: var(--fw-reg); color: var(--ink-faint);
+}
+.card > .cbody{ padding: var(--sp-4) var(--sp-5) var(--pad-card); min-width: 0; }
+.card > .cbody.p0{ padding: 0; }
+
+/* 배너 — 두 종류는 '면'부터 다르다: 위험=솔리드 채움, 주의=옅은 면+테두리 */
+.banner{
+  display: flex; align-items: center; gap: var(--sp-4);
+  padding: 8px var(--sp-5);
+  font-size: var(--fs-13); line-height: 1.45;
+  border-radius: var(--r-3);
+  min-height: 34px;
+}
+.banner .sym{
+  font-family: var(--font-mono); font-size: var(--fs-12);
+  font-weight: var(--fw-bold); flex: none;
+}
+.banner .aside{ font-size: var(--fs-12); opacity: .8; white-space: nowrap; }
+.banner.danger{
+  background: var(--danger); color: var(--on-danger);
+  font-weight: var(--fw-semi); letter-spacing: .005em;
+  border: 1px solid var(--danger);
+}
+.banner.danger .sym{ letter-spacing: 0; }
+.banner.danger .aside{ font-weight: var(--fw-reg); opacity: .85; }
+.banner.warn{
+  background: var(--warn-bg); color: var(--ink);
+  border: 1px solid var(--warn-line);
+}
+.banner.warn .sym{ color: var(--warn); }
+.banner.warn .aside{ color: var(--ink-dim); opacity: 1; }
+/* 중립 — '주문 차단' 같은 '정상적 기본값'. 경고색을 쓰면 warn이 무력해진다 */
+.banner.info{
+  background: var(--panel-2); color: var(--ink-dim);
+  border: 1px solid var(--line);
+}
+.banner.info .sym{ color: var(--ink-faint); }
+.banner.info .aside{ color: var(--ink-faint); }
+
+/* ────────────────────────────────────────────────────────────────────────
+   5. 컴포넌트
+   ──────────────────────────────────────────────────────────────────────── */
+
+/* 5.1 칩 · 점 · 태그 ---------------------------------------------------- */
+.chip{
+  display: inline-flex; align-items: center; gap: 5px;
+  height: var(--h-chip); padding: 0 7px;
+  border: 1px solid var(--line); border-radius: var(--r-2);
+  background: var(--panel-2); color: var(--ink-dim);
+  font-size: var(--fs-12); line-height: 1; white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.chip.ok  { background: var(--ok-bg);   border-color: var(--ok-line);   color: var(--ok); }
+.chip.warn{ background: var(--warn-bg); border-color: var(--warn-line); color: var(--warn); }
+.chip.bad { background: var(--bad-bg);  border-color: var(--bad-line);  color: var(--bad); }
+
+.dot{
+  display: inline-block; width: 6px; height: 6px; flex: none;
+  border-radius: var(--r-full); background: var(--ink-faint);
+}
+.dot.on{ background: var(--ok); }
+.dot.off{ background: var(--ink-faint); }
+.dot.hot{
+  background: var(--bad);
+  box-shadow: 0 0 0 3px var(--bad-bg);
+  animation: dot-breathe 2.8s var(--ease) infinite;
+}
+@keyframes dot-breathe{ 0%,100%{ opacity: 1; } 50%{ opacity: .45; } }
+
+.tag{
+  display: inline-flex; align-items: center; gap: 3px;
+  height: 18px; padding: 0 5px;
+  border: 1px solid var(--line); border-radius: var(--r-1);
+  background: var(--panel); color: var(--ink-dim);
+  font-family: var(--font-mono); font-size: var(--fs-11);
+  line-height: 1; letter-spacing: -.01em; white-space: nowrap;
+}
+.tag.money{
+  background: var(--warn-bg); border-color: var(--warn-line);
+  color: var(--warn); font-weight: var(--fw-med);
+}
+
+/* 5.2 주문 권한 3단계 — 강도가 다르면 '면적'도 달라야 한다 -------------- */
+.order-chip{
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 22px; padding: 0 9px 0 7px;
+  border: 1px solid transparent; border-radius: var(--r-2);
+  font-size: var(--fs-12); line-height: 1;
+  white-space: nowrap; letter-spacing: .01em;
+}
+/* 1단계: 차단 — 조용함. 무채색, 테두리만 */
+.order-chip.blocked{
+  background: transparent; border-color: var(--line);
+  color: var(--ink-faint); font-weight: var(--fw-reg);
+}
+/* 2단계: DRY-RUN — 주의. 옅은 면 + 색 테두리 */
+.order-chip.dry{
+  background: var(--warn-bg); border-color: var(--warn-line);
+  color: var(--warn); font-weight: var(--fw-semi);
+}
+/* 3단계: 실주문 — 최고 강도. 솔리드 채움 + 굵은 글자 */
+.order-chip.live{
+  background: var(--danger); border-color: var(--danger);
+  color: var(--on-danger); font-weight: var(--fw-bold);
+  letter-spacing: .02em;
+}
+.order-chip .dot{ width: 5px; height: 5px; }
+
+/* 5.3 버튼 · 셀렉트 · 입력 ---------------------------------------------- */
+button{
+  appearance: none; display: inline-flex; align-items: center; justify-content: center;
+  gap: 5px; height: var(--h-ctl); padding: 0 var(--sp-4);
+  border: 1px solid var(--line); border-radius: var(--r-2);
+  background: var(--panel); color: var(--ink);
+  font: inherit; font-size: var(--fs-12); line-height: 1;
+  white-space: nowrap; cursor: pointer;
+  transition: background var(--t-1) var(--ease),
+              border-color var(--t-1) var(--ease),
+              color var(--t-1) var(--ease);
+}
+button:hover{ background: var(--panel-2); border-color: var(--line-strong); }
+button:active{ background: var(--panel-3); }
+button.primary{
+  background: var(--accent); border-color: var(--accent);
+  color: var(--on-accent); font-weight: var(--fw-semi);
+}
+button.primary:hover{ background: var(--accent-hover); border-color: var(--accent-hover); }
+button.stop{
+  background: var(--bad-bg); border-color: var(--bad-line); color: var(--bad);
+  font-weight: var(--fw-med);
+}
+button.stop:hover{ background: var(--bad-bg); border-color: var(--bad); }
+button:disabled,
+button[aria-disabled="true"]{
+  opacity: .45; cursor: not-allowed; background: var(--panel); border-color: var(--line);
+}
+button.icon{
+  width: 22px; height: 22px; padding: 0;
+  border-color: transparent; background: transparent; color: var(--ink-faint);
+  font-size: var(--fs-13);
+}
+button.icon:hover{ background: var(--panel-2); border-color: var(--line); color: var(--ink); }
+
+select{
+  appearance: none; height: var(--h-ctl); padding: 0 22px 0 var(--sp-4);
+  border: 1px solid var(--line); border-radius: var(--r-2);
+  background-color: var(--panel-3); color: var(--ink);
+  font: inherit; font-size: var(--fs-12); line-height: 1; cursor: pointer;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--ink-faint) 50%),
+    linear-gradient(135deg, var(--ink-faint) 50%, transparent 50%);
+  background-position: calc(100% - 12px) 47%, calc(100% - 8px) 47%;
+  background-size: 4px 4px, 4px 4px;
+  background-repeat: no-repeat;
+}
+select:hover{ border-color: var(--line-strong); }
+select:focus-visible{ outline: 2px solid var(--accent); outline-offset: 1px; }
+
+textarea{
+  display: block; width: 100%; min-height: 44px; max-height: 180px;
+  padding: 7px var(--sp-5);
+  border: 1px solid var(--line); border-radius: var(--r-2);
+  background: var(--panel-3); color: var(--ink);
+  font-family: var(--font-ui); font-size: var(--fs-13); line-height: var(--lh-body);
+  resize: none;      /* 자동 높이(autosize)를 쓰므로 핸들은 불필요 — 버튼과 겹친다 */
+  transition: border-color var(--t-1) var(--ease), box-shadow var(--t-1) var(--ease);
+}
+textarea:hover{ border-color: var(--line-strong); }
+textarea:focus{
+  outline: none; border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-ring);
+}
+
+/* 5.4 입력부 ------------------------------------------------------------ */
+.composer{
+  flex: none; padding: var(--sp-4) var(--sp-6) var(--sp-5);
+  background: var(--panel);
+  border-top: 1px solid var(--line);
+}
+.row{ display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; }
+.composer .row{ align-items: flex-end; flex-wrap: nowrap; gap: var(--sp-3); }
+.composer .row textarea{ flex: 1 1 0%; width: auto; min-width: 0; }
+.composer .row > button, .composer .row > .btns{ flex: 0 0 auto; }
+.composer .row > .btns{ flex-direction: row; gap: var(--sp-2); align-self: flex-end; }
+.composer .row > .btns button{ height: var(--h-ctl); }
+@media (max-width: 560px){
+  .composer .row{ flex-wrap: wrap; }
+  .composer .row textarea{ flex-basis: 100%; }
+}
+.hints{ display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-3); }
+.hint{
+  height: 22px; padding: 0 var(--sp-4);
+  border: 1px solid var(--line-soft); border-radius: var(--r-2);
+  background: transparent; color: var(--ink-faint);
+  font-size: var(--fs-12); font-weight: var(--fw-reg);
+  transition: color var(--t-1) var(--ease), border-color var(--t-1) var(--ease),
+              background var(--t-1) var(--ease);
+}
+.hint:hover{ color: var(--ink-dim); border-color: var(--line); background: var(--panel-2); }
+.hint:disabled{ opacity: .4; }
+
+/* 5.5 대화 턴 ----------------------------------------------------------- */
+.turn{
+  border: 1px solid var(--line); border-radius: var(--r-3);
+  background: var(--panel); overflow: hidden;
+}
+.turn .who{
+  display: flex; align-items: center; gap: var(--sp-3);
+  padding: 6px var(--sp-6) 0;
+  font-family: var(--font-mono); font-size: var(--fs-11);
+  letter-spacing: var(--ls-wide); color: var(--ink-faint);
+}
+.turn .who .stamp{ letter-spacing: 0; }
+.turn .content{ padding: var(--sp-2) var(--sp-6) var(--sp-5); min-width: 0; }
+.turn.user{
+  background: var(--panel-2); border-color: var(--line-soft);
+  max-width: min(760px, 88%);
+}
+.turn.user .content{
+  padding: var(--sp-2) var(--sp-5) var(--sp-4);
+  font-size: var(--fs-13); line-height: var(--lh-body);
+  white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.turn .foot{
+  display: flex; align-items: center; gap: var(--sp-4);
+  padding: 5px var(--sp-6);
+  border-top: 1px solid var(--line-soft);
+  background: var(--panel-2);
+  font-family: var(--font-mono); font-size: var(--fs-11);
+  color: var(--ink-faint);
+}
+
+/* 진행 표시 */
+.progress{
+  display: flex; align-items: center; gap: 7px;
+  padding: var(--sp-2) 0 var(--sp-3);
+  font-size: var(--fs-12); color: var(--ink-dim);
+}
+.progress .el{ font-family: var(--font-mono); color: var(--ink-faint); }
+.spin{
+  display: inline-block; width: 10px; height: 10px; flex: none;
+  border: 1.5px solid var(--accent-line); border-top-color: var(--accent);
+  border-radius: var(--r-full);
+  animation: spin var(--spin-dur) linear infinite;
+}
+@keyframes spin{ to{ transform: rotate(360deg); } }
+
+/* 도구 호출 행 — 20줄이 쌓여도 리듬이 유지되게
+   이름 열을 고정폭으로 둔다: 행마다 열이 달라지면 세로 스캔이 깨진다 */
+.ev{
+  display: grid;
+  grid-template-columns: 12px 140px minmax(0, 1fr) auto;
+  gap: 0 var(--sp-4);
+  align-items: baseline;
+  padding: 4px var(--sp-4) 4px 0;
+  font-size: var(--fs-12);
+  line-height: 1.5;
+}
+.ev + .ev{ border-top: 1px solid var(--line-soft); }
+.ev .sym{
+  font-size: 10px; line-height: 1.7; text-align: center;
+  color: var(--ink-faint); flex: none;
+}
+.ev .nm{
+  font-family: var(--font-mono); font-size: var(--fs-12);
+  color: var(--ink); letter-spacing: -.01em; white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis;
+}
+.ev .args{
+  color: var(--ink-dim); font-size: var(--fs-12);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.ev .ms{
+  font-family: var(--font-mono); font-size: var(--fs-11);
+  color: var(--ink-faint); text-align: right; white-space: nowrap;
+}
+.ev .err{
+  grid-column: 2 / -1; margin-top: 2px;
+  color: var(--bad); font-size: var(--fs-12);
+  white-space: normal; overflow-wrap: anywhere;
+}
+/* 실패 — 배경 톤으로 구분, 메시지는 줄바꿈 허용 */
+.ev.fail{ background: var(--bad-bg); }
+.ev.fail .sym{ color: var(--bad); }
+.ev.fail .ms{ color: var(--bad); opacity: .8; }
+.ev.fail .args{ white-space: normal; overflow: visible; }
+/* 주문 계열 — 성공/실패와 별개 축. 왼쪽 레일이 '돈'을 표시한다
+   border 대신 inset shadow — 레일이 생겨도 텍스트 x축이 밀리지 않는다 */
+.ev.money{
+  box-shadow: inset 3px 0 0 var(--warn);
+  background: var(--warn-bg);
+}
+.ev.money .nm{ font-weight: var(--fw-semi); }
+.ev.money .ms{ color: var(--warn); }
+.ev.money.fail{ box-shadow: inset 3px 0 0 var(--bad); background: var(--bad-bg); }
+.ev.money.fail .ms{ color: var(--bad); }
+
+/* 좁은 화면: 도구명과 인자를 두 줄로 */
+@media (max-width: 720px){
+  .ev{ grid-template-columns: 12px minmax(0, 1fr) auto; row-gap: 1px; }
+  .ev .sym{ grid-area: 1 / 1; }
+  .ev .nm{ grid-area: 1 / 2; }
+  .ev .ms{ grid-area: 1 / 3; }
+  .ev .args{ grid-area: 2 / 2 / 3 / 4; white-space: normal; overflow: visible; }
+  .ev .err{ grid-area: 3 / 2 / 4 / 4; }
+}
+
+/* 모델 추론 요약 — 기본 닫힘 */
+details.think{
+  margin: var(--sp-3) 0 var(--sp-4);
+  border: 1px solid var(--line-soft); border-radius: var(--r-2);
+  background: var(--panel-3);
+}
+details.think > summary{
+  display: flex; align-items: center; gap: 6px;
+  padding: 4px var(--sp-4);
+  font-size: var(--fs-12); color: var(--ink-dim);
+  cursor: pointer; list-style: none; user-select: none;
+}
+details.think > summary::-webkit-details-marker{ display: none; }
+details.think > summary::before{
+  content: "▸"; font-size: 8px; color: var(--ink-faint);
+  transition: transform var(--t-1) var(--ease);
+}
+details.think[open] > summary{ border-bottom: 1px solid var(--line-soft); }
+details.think[open] > summary::before{ transform: rotate(90deg); }
+details.think > summary:hover{ color: var(--ink); }
+.think-body{
+  padding: var(--sp-3) var(--sp-4) var(--sp-4);
+  font-size: var(--fs-12); line-height: var(--lh-md);
+  color: var(--ink-dim);
+}
+.think-body p{ margin: 0 0 6px; }
+.think-body p:last-child{ margin: 0; }
+
+/* 5.6 마크다운 본문 ----------------------------------------------------- */
+.md{
+  font-size: var(--fs-13); line-height: var(--lh-md);
+  color: var(--ink); overflow-wrap: anywhere;
+}
+.md > :first-child{ margin-top: 0; }
+.md > :last-child{ margin-bottom: 0; }
+.md h3{
+  margin: var(--sp-7) 0 var(--sp-3);
+  font-size: var(--fs-14); font-weight: var(--fw-semi);
+  line-height: var(--lh-tight); letter-spacing: var(--ls-tight);
+  color: var(--ink);
+}
+.md h3:first-child{ margin-top: 0; }
+.md h4{
+  margin: var(--sp-6) 0 var(--sp-2);
+  font-size: var(--fs-13); font-weight: var(--fw-semi); color: var(--ink-dim);
+}
+.md p{ margin: 0 0 var(--sp-4); }
+.md strong{ font-weight: var(--fw-semi); color: var(--ink); }
+.md em{ font-style: italic; color: var(--ink-dim); }
+.md a{ color: var(--accent); text-underline-offset: 2px; }
+.md ul, .md ol{ margin: 0 0 var(--sp-4); padding-left: 17px; }
+.md li{ margin: 2px 0; }
+.md li::marker{ color: var(--ink-faint); }
+.md hr{ margin: var(--sp-6) 0; }
+.md code{
+  font-family: var(--font-mono); font-size: .92em;
+  padding: 1px 4px; border: 1px solid var(--line-soft); border-radius: var(--r-1);
+  background: var(--code-bg); color: var(--ink);
+}
+.md pre{
+  margin: 0 0 var(--sp-4); padding: var(--sp-4) var(--sp-5);
+  border: 1px solid var(--line-soft); border-radius: var(--r-2);
+  background: var(--code-bg);
+  overflow-x: auto; font-size: var(--fs-12); line-height: 1.6;
+}
+.md pre code{ padding: 0; border: 0; background: none; font-size: inherit; }
+
+/* 표 — 스크롤 컨테이너는 .tbl. body는 절대 가로로 늘지 않는다 */
+.tbl{
+  margin: 0 0 var(--sp-5);
+  overflow-x: auto; overscroll-behavior-x: contain;
+  border: 1px solid var(--line); border-radius: var(--r-2);
+  background: var(--panel);
+}
+.md table, table.dt{
+  width: 100%; border-collapse: collapse;
+  font-size: var(--fs-12); line-height: 1.42;
+  table-layout: auto;              /* 행 수가 많으면 문자 열이 늘어난다 */
+}
+/* 행이 20개를 넘는 표에만 .tall — 스크롤 박스 안에서 헤더가 따라온다 */
+.tbl.tall{ max-height: 340px; overflow-y: auto; }
+.tbl.tall thead th{ position: sticky; top: 0; z-index: var(--z-sticky); }
+.md thead th, table.dt thead th{
+  padding: 6px var(--pad-cell-x);
+  background: var(--panel-2); color: var(--ink-dim);
+  font-size: var(--fs-11); font-weight: var(--fw-semi);
+  letter-spacing: .02em; text-align: left; white-space: nowrap;
+  border-bottom: 1px solid var(--line-strong);
+}
+.md tbody td, table.dt tbody td{
+  padding: var(--pad-cell-y) var(--pad-cell-x);
+  border-bottom: 1px solid var(--line-soft);
+  vertical-align: baseline;
+}
+.md tbody tr:last-child td, table.dt tbody tr:last-child td{ border-bottom: 0; }
+.md tbody tr:nth-child(even), table.dt tbody tr:nth-child(even){ background: var(--row-alt); }
+.md tbody tr:hover, table.dt tbody tr:hover{ background: var(--panel-2); }
+/* 숫자 열: 우측 정렬 + 고정폭 숫자 + 최소 폭. 문자 열이 남는 폭을 가져간다.
+   (width:1%는 축소 요청 — 표 전체 폭은 100%로 유지된다) */
+.md th.num, .md td.num, table.dt th.num, table.dt td.num{
+  text-align: right; white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  width: 1%;
+}
+/* 마지막 문자가 붙는 열(판정·비고)은 왼쪽에 여백을 줘 숫자와 분리 */
+.md tbody td:last-child:not(.num), .md thead th:last-child:not(.num){ padding-left: var(--sp-5); }
+.md thead th.num{ text-align: right; }
+.md table caption, table.dt caption{
+  caption-side: top; text-align: left;
+  padding: 0 0 var(--sp-2); font-size: var(--fs-11); color: var(--ink-faint);
+}
+
+/* 5.7 우측 패널 데이터 ------------------------------------------------- */
+table.kv{
+  width: 100%; border-collapse: collapse;
+  font-size: var(--fs-12);
+}
+table.kv th, table.kv td{
+  padding: 4px 0;
+  border-bottom: 1px solid var(--line-soft);
+  vertical-align: baseline;
+}
+table.kv tr:last-child th, table.kv tr:last-child td{ border-bottom: 0; }
+table.kv th{
+  text-align: left; font-weight: var(--fw-reg);
+  color: var(--ink-dim); white-space: nowrap; padding-right: var(--sp-4);
+}
+table.kv td{
+  text-align: right; color: var(--ink);
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+table.kv td.strong{ font-weight: var(--fw-semi); }
+table.kv tr.total th, table.kv tr.total td{
+  border-top: 1px solid var(--line);
+  border-bottom: 0;
+  padding-top: 6px;
+  color: var(--ink); font-weight: var(--fw-semi);
+}
+table.kv td .unit{ color: var(--ink-faint); font-weight: var(--fw-reg); margin-left: 2px; }
+
+table.hold{
+  width: 100%; border-collapse: collapse;
+  font-size: var(--fs-12);
+}
+table.hold thead th{
+  padding: 0 0 var(--sp-2);
+  font-size: var(--fs-11); font-weight: var(--fw-semi);
+  color: var(--ink-faint); text-align: left; white-space: nowrap;
+  border-bottom: 1px solid var(--line-soft);
+}
+table.hold thead th.n{ text-align: right; }
+table.hold td{
+  padding: 5px 0;
+  border-bottom: 1px solid var(--line-soft);
+  vertical-align: top;
+}
+table.hold tr:last-child td{ border-bottom: 0; }
+table.hold .sn{
+  display: block; font-weight: var(--fw-med); color: var(--ink);
+  line-height: 1.35; white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis; max-width: 11ch;
+}
+table.hold .sc{
+  display: block; font-family: var(--font-mono);
+  font-size: var(--fs-11); color: var(--ink-faint); line-height: 1.45;
+}
+table.hold td.n{
+  text-align: right; white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  padding-left: var(--sp-4);
+}
+
+/* 저널 한 줄 */
+.jrow{
+  display: grid; grid-template-columns: 38px 92px minmax(0, 1fr);
+  gap: var(--sp-3); align-items: baseline;
+  min-height: calc(var(--h-row) - 9px);
+  padding: 3px 0;
+  font-size: var(--fs-12); line-height: 1.45;
+  border-bottom: 1px solid var(--line-soft);
+}
+.jrow .t{
+  font-family: var(--font-mono); font-size: var(--fs-11);
+  color: var(--ink-faint);
+}
+.jrow .e{
+  font-family: var(--font-mono); font-size: var(--fs-11);
+  color: var(--ink-dim); letter-spacing: -.01em;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.jrow .d{
+  color: var(--ink); overflow: hidden;
+  text-overflow: ellipsis; white-space: nowrap;
+}
+.jrow.risk .e{ color: var(--bad); }
+.jrow.money .e{ color: var(--warn); font-weight: var(--fw-med); }
+.jrow:hover{ background: var(--panel-2); }
+
+/* 저널 스크롤 — 100줄 이상 쌓여도 페이지가 아니라 이 상자만 스크롤된다 */
+.jlist{
+  max-height: 268px; overflow-y: auto; overscroll-behavior-y: contain;
+  padding: var(--sp-2) var(--sp-4) var(--sp-3);
+}
+
+/* 탭 */
+.tabs{
+  display: flex; gap: 0; padding: 0 var(--sp-4);
+  border-bottom: 1px solid var(--line-soft);
+}
+.tabs button{
+  height: calc(var(--h-ctl) - 2px); padding: 0 var(--sp-4);
+  border: 0; border-bottom: 2px solid transparent; border-radius: 0;
+  background: transparent; color: var(--ink-faint);
+  font-size: var(--fs-12); margin-bottom: -1px;
+}
+.tabs button:hover{ background: transparent; color: var(--ink-dim); border-color: var(--line); }
+.tabs button[aria-selected="true"]{
+  color: var(--ink); border-bottom-color: var(--accent); font-weight: var(--fw-semi);
+}
+.tabs .count{
+  font-family: var(--font-mono); font-size: var(--fs-11);
+  color: var(--ink-faint); margin-left: 3px;
+}
+
+/* 도구 목록 — 22개가 한 카드에. 주문 계열만 색으로 분리 */
+.toollist{ display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-2); }
+.tlgroup{
+  display: flex; align-items: center; gap: var(--sp-3);
+  margin: var(--sp-4) 0 var(--sp-3);
+  font-size: var(--fs-11); color: var(--ink-faint);
+}
+.tlgroup:first-child{ margin-top: 0; }
+.tlgroup::after{ content: ""; flex: 1 1 auto; height: 1px; background: var(--line-soft); }
+.tlgroup b{ font-weight: var(--fw-semi); color: var(--ink-dim); font-variant-numeric: tabular-nums; }
+
+/* ────────────────────────────────────────────────────────────────────────
+   모션 최소화 — 상태를 알리는 회전만 남기고 감속
+   ──────────────────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{ transition-duration: 1ms !important; }
+  .dot.hot{ animation: none; }
+  .spin{ animation-duration: 2.4s; }
+}
+</style>
+<style>
+/* ── 문서 셸 (납품 CSS 아님 · .dc- 접두) ───────────────────────────── */
+html{ scroll-behavior: smooth; }
+body{ font-size: var(--fs-13); }
+.dc-wrap{ max-width: 1240px; margin: 0 auto; padding: 0 var(--sp-8) var(--sp-12); }
+.dc-top{
+  position: sticky; top: 0; z-index: var(--z-hdr);
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.dc-top .in{
+  max-width: 1240px; margin: 0 auto; padding: 0 var(--sp-8);
+  height: 46px; display: flex; align-items: center; gap: var(--sp-5);
+}
+.dc-top .nm{ font-size: var(--fs-12); font-weight: var(--fw-semi); letter-spacing: var(--ls-tight); }
+.dc-top .ver{ font-family: var(--font-mono); font-size: var(--fs-11); color: var(--ink-faint); }
+.dc-top nav{ display: flex; gap: var(--sp-1); margin-left: var(--sp-4); }
+.dc-top nav a{
+  font-size: var(--fs-12); color: var(--ink-dim); text-decoration: none;
+  padding: 3px var(--sp-3); border-radius: var(--r-2);
+}
+.dc-top nav a:hover{ background: var(--panel-2); color: var(--ink); }
+@media (max-width: 900px){ .dc-top nav{ display: none; } }
+
+.dc-hero{ padding: var(--sp-11) 0 var(--sp-9); border-bottom: 1px solid var(--line); }
+.dc-eyebrow{
+  font-family: var(--font-mono); font-size: var(--fs-11); letter-spacing: var(--ls-wide);
+  text-transform: uppercase; color: var(--ink-faint); margin: 0 0 var(--sp-5);
+}
+.dc-h1{
+  margin: 0; font-size: 2.5rem; line-height: 1.16; letter-spacing: -.028em;
+  font-weight: var(--fw-semi); color: var(--ink); text-wrap: balance;
+}
+.dc-h1 .sub{ display: block; color: var(--ink-faint); font-weight: var(--fw-reg); font-size: 1.5rem; margin-top: var(--sp-2); }
+.dc-lede{
+  margin: var(--sp-6) 0 0; max-width: 62ch;
+  font-size: var(--fs-14); line-height: var(--lh-md); color: var(--ink-dim);
+}
+.dc-meta{
+  display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-6);
+  margin-top: var(--sp-7); font-family: var(--font-mono);
+  font-size: var(--fs-11); color: var(--ink-faint);
+}
+
+.dc-sec{ padding: var(--sp-10) 0 0; }
+.dc-sec > header{ display: flex; align-items: baseline; gap: var(--sp-4); margin-bottom: var(--sp-6); }
+.dc-num{
+  font-family: var(--font-mono); font-size: var(--fs-11); font-weight: var(--fw-med);
+  color: var(--accent); letter-spacing: .04em; padding-top: 2px;
+}
+.dc-sec h2{
+  margin: 0; font-size: var(--fs-19); font-weight: var(--fw-semi);
+  letter-spacing: -.018em; color: var(--ink);
+}
+.dc-hint{ margin-left: auto; font-size: var(--fs-12); color: var(--ink-faint); }
+.dc-prose{ max-width: 74ch; font-size: var(--fs-13); line-height: var(--lh-md); color: var(--ink-dim); }
+.dc-prose p{ margin: 0 0 var(--sp-4); }
+.dc-prose strong{ color: var(--ink); font-weight: var(--fw-semi); }
+.dc-prose code{
+  font-family: var(--font-mono); font-size: .9em; color: var(--ink);
+  background: var(--code-bg); border: 1px solid var(--line-soft);
+  border-radius: var(--r-1); padding: 1px 4px;
+}
+
+/* 결정 카드 */
+.dc-decisions{ display: grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: var(--sp-4); margin-top: var(--sp-7); }
+.dc-dec{
+  border: 1px solid var(--line); border-radius: var(--r-3);
+  background: var(--panel); padding: var(--sp-5) var(--sp-5) var(--sp-6);
+  display: flex; flex-direction: column; gap: var(--sp-3);
+}
+.dc-dec .k{ font-family: var(--font-mono); font-size: var(--fs-11); color: var(--ink-faint); letter-spacing: .04em; }
+.dc-dec h3{ margin: 0; font-size: var(--fs-13); font-weight: var(--fw-semi); line-height: 1.4; color: var(--ink); }
+.dc-dec p{ margin: 0; font-size: var(--fs-12); line-height: var(--lh-md); color: var(--ink-dim); }
+.dc-dec .fix{ font-family: var(--font-mono); font-size: var(--fs-11); color: var(--ink-faint); }
+
+/* 스펙 프레임 */
+.dc-spec{
+  border: 1px solid var(--line); border-radius: var(--r-3);
+  background: var(--bg); overflow: hidden; margin-top: var(--sp-5);
+}
+.dc-spec > .cap{
+  display: flex; align-items: center; gap: var(--sp-4);
+  padding: 6px var(--sp-4); border-bottom: 1px solid var(--line);
+  background: var(--panel); font-size: var(--fs-11); color: var(--ink-dim);
+}
+.dc-spec > .cap .cl{ font-family: var(--font-mono); color: var(--ink-faint); margin-left: auto; }
+.dc-spec > .stage{ padding: var(--sp-6); background: var(--bg); }
+.dc-spec > .stage.on-panel{ background: var(--panel); }
+.dc-spec > .stage.tight{ padding: var(--sp-4); }
+.dc-split{ display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: var(--sp-6); }
+.dc-lab{ font-family: var(--font-mono); font-size: var(--fs-11); color: var(--ink-faint); margin: 0 0 var(--sp-3); letter-spacing: .02em; }
+.dc-stack{ display: flex; flex-direction: column; gap: var(--sp-4); }
+.dc-row{ display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; }
+
+/* 토큰 표 */
+.dc-tok{ width: 100%; border-collapse: collapse; font-size: var(--fs-12); }
+.dc-tok th{
+  text-align: left; font-size: var(--fs-11); font-weight: var(--fw-semi); color: var(--ink-faint);
+  padding: 0 0 var(--sp-2); border-bottom: 1px solid var(--line);
+  letter-spacing: .02em; white-space: nowrap;
+}
+.dc-tok th.r{ text-align: right; }
+.dc-tok td{ padding: 4px var(--sp-4) 4px 0; border-bottom: 1px solid var(--line-soft); vertical-align: middle; }
+.dc-tok td.nm{ font-family: var(--font-mono); font-size: var(--fs-11); color: var(--ink); white-space: nowrap; }
+.dc-tok td.v{ font-family: var(--font-mono); font-size: var(--fs-11); color: var(--ink-dim); white-space: nowrap; }
+.dc-tok td.r{ text-align: right; font-family: var(--font-mono); font-size: var(--fs-11); white-space: nowrap; }
+.dc-tok td.use{ color: var(--ink-dim); font-size: var(--fs-11); }
+.dc-tokcell{ display: inline-flex; align-items: baseline; gap: 2px; }
+.dc-sl{ color: var(--line-strong); }
+.dc-tok th:nth-child(1), .dc-tok td:nth-child(1){ width: 30px; padding-right: 0; }
+.dc-tok th:nth-child(4), .dc-tok td:nth-child(4){ width: 72px; padding-right: var(--sp-5); }
+.dc-tok td.nm{ padding-right: var(--sp-5); }
+.dc-tok td.v{ padding-right: var(--sp-5); }
+.dc-sw{ width: 22px; height: 16px; border-radius: var(--r-1); border: 1px solid var(--line); display: block; }
+.dc-pass{ color: var(--ok); }
+.dc-fail{ color: var(--bad); font-weight: var(--fw-semi); }
+.dc-grid2{ display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-7); }
+@media (max-width: 860px){ .dc-grid2{ grid-template-columns: 1fr; } }
+.dc-h4{ font-size: var(--fs-11); font-family: var(--font-mono); letter-spacing: .05em; text-transform: uppercase; color: var(--ink-faint); margin: var(--sp-6) 0 var(--sp-3); }
+.dc-h4:first-child{ margin-top: 0; }
+
+/* 코드 블록 */
+.dc-code{
+  position: relative; border: 1px solid var(--line); border-radius: var(--r-3);
+  background: var(--panel); overflow: hidden; margin-top: var(--sp-5);
+}
+.dc-code .bar{
+  display: flex; align-items: center; gap: var(--sp-4);
+  padding: 5px var(--sp-3) 5px var(--sp-4);
+  border-bottom: 1px solid var(--line); background: var(--panel-2);
+  font-family: var(--font-mono); font-size: var(--fs-11); color: var(--ink-dim);
+}
+.dc-code pre{
+  margin: 0; padding: var(--sp-5) var(--sp-6);
+  max-height: 620px; overflow: auto;
+  font-family: var(--font-mono); font-size: 11.5px; line-height: 1.62;
+  color: var(--ink); tab-size: 2;
+}
+.dc-code pre code{ white-space: pre; }
+
+/* 체크리스트 */
+.dc-check{ list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-3); max-width: 84ch; }
+.dc-check li{
+  display: grid; grid-template-columns: 14px 1fr; gap: var(--sp-4);
+  font-size: var(--fs-13); line-height: var(--lh-md); color: var(--ink-dim);
+}
+.dc-check li::before{
+  content: "□"; color: var(--ink-faint); font-family: var(--font-mono); font-size: var(--fs-12);
+}
+.dc-check b{ color: var(--ink); font-weight: var(--fw-semi); }
+.dc-callout{
+  border: 1px solid var(--warn-line); background: var(--warn-bg);
+  border-radius: var(--r-3); padding: var(--sp-4) var(--sp-5);
+  font-size: var(--fs-13); line-height: var(--lh-md); color: var(--ink); max-width: 84ch;
+}
+.dc-callout .lg{ font-family: var(--font-mono); font-size: var(--fs-11); color: var(--warn); letter-spacing: .05em; display: block; margin-bottom: var(--sp-2); }
+.dc-foot{
+  margin-top: var(--sp-11); padding-top: var(--sp-6); border-top: 1px solid var(--line);
+  display: flex; gap: var(--sp-5); flex-wrap: wrap;
+  font-family: var(--font-mono); font-size: var(--fs-11); color: var(--ink-faint);
+}
+.dc-type-row{ display: flex; align-items: baseline; gap: var(--sp-5); padding: var(--sp-3) 0; border-bottom: 1px solid var(--line-soft); }
+.dc-type-row .sp{ font-family: var(--font-mono); font-size: var(--fs-11); color: var(--ink-faint); width: 92px; flex: none; }
+.dc-type-row .tb{ font-family: var(--font-mono); font-size: var(--fs-11); color: var(--ink-faint); margin-left: auto; }
+.hdr-demo{ position: relative; }
+.hdr-demo header.hdr{ position: relative; top: auto; border-radius: var(--r-2); border: 1px solid var(--line); }
+</style>
+</head>
+<body>
+
+<div class="dc-top">
+  <div class="in">
+    <span class="nm">K-Stock Agent</span>
+    <span class="ver">DS v1.2</span>
+    <nav>
+      <a href="#s1">요약</a>
+      <a href="#s2">토큰</a>
+      <a href="#s3">컴포넌트</a>
+      <a href="#s4">접근성</a>
+      <a href="#s5">적용</a>
+      <a href="#s6">CSS</a>
+    </nav>
+    <span class="spacer"></span>
+    <button id="themeBtn" style="height:22px;font-size:var(--fs-11)">테마 전환</button>
+  </div>
+</div>
+
+<div class="dc-wrap">
+
+  <div class="dc-hero">
+    <p class="dc-eyebrow">Design system v1.2 · internal tool · 1 user</p>
+    <h1 class="dc-h1">한국주식 트레이딩 에이전트<span class="sub">조밀한 숫자, 느린 응답, 실제 돈.</span></h1>
+    <p class="dc-lede">
+      이 시스템의 유일한 성공 조건은 <b>장중에 흘긋 봐도 판단이 서는 것</b>이다. 그래서 화면은 정보를
+      덜어내는 대신 <b>정렬·등폭 숫자·대비</b>로 스캔되게 만들었다. 색은 판단을 돕는 보조이고,
+      부호와 기호가 1차 신호다. 위험은 장식하지 않고 면적으로 말한다.
+    </p>
+    <div class="dc-meta">
+      <span>tokens 96</span><span>components 21</span><span>themes light · dark</span>
+      <span>외부 리소스 0</span><span>Pretendard 우선 스택</span>
+    </div>
+  </div>
+
+  <!-- ═══ 1 ═══ -->
+  <section class="dc-sec" id="s1">
+    <header>
+      <span class="dc-num">01</span><h2>설계 요약</h2>
+      <span class="dc-hint">왜 이렇게 생겼는가</span>
+    </header>
+    <div class="dc-prose">
+      <p>
+        성격은 <b>금융 단말기</b>다. 웹앱의 여백과 카드 그림자를 버리고, 선과 정렬로 영역을 나눈다.
+        정보 밀도는 높이되 행 높이(27px)·셀 여백(5/9px)·본문 13px을 고정해 <b>표를 눈이 따라갈 수 있는 리듬</b>을
+        먼저 만들었다. 색은 네 축으로만 쓴다 — 표면, 방향(상승/하락), 의미(정상/주의/실패), 조작.
+      </p>
+      <p>
+        출발점으로 준 토큰에서 <b>치명적인 충돌 두 개</b>를 발견했다. <code>--accent</code>와 <code>--down</code>이
+        둘 다 <code>#1f6feb</code>, <code>--bad</code>와 <code>--up</code>이 둘 다 <code>#c0362c</code>였다.
+        조작 버튼이 하락색이고, 도구 실패 행이 상승색이라는 뜻이다. 방향 판단이 걸린 화면에서 이건 사고다.
+        그래서 <b>조작색을 시장색에서 완전히 분리</b>했다(청록 hue 200 vs 하락 파랑 258).
+      </p>
+    </div>
+
+    <div class="dc-decisions">
+      <div class="dc-dec">
+        <span class="k">결정 1 · 색축 분리</span>
+        <h3>조작은 청록, 방향은 빨강·파랑, 의미는 별도 3색</h3>
+        <p>청록 accent(hue 200)는 시장 어느 방향과도 겹치지 않는다. 실패는 <b>저채도 wine(hue 355, C .062)</b>으로
+          시장색에서 329° 떨어뜨렸다 — 상승 빨강(hue 24)과 8° 차이였던 초기 안은 색각이상에서 사실상 같은 색이었고,
+          채도를 높이면 화면에서 <b>분홍</b>으로 튀어 "실패"보다 "경고"로 읽혔다. 같은 색이 두 뜻을 갖지 않게 하는 것이 첫 원칙.</p>
+        <span class="fix">accent #076b6f · down #2460b7 · bad #6e4454 · up #ba2a31</span>
+      </div>
+      <div class="dc-dec">
+        <span class="k">결정 2 · 대비 등가</span>
+        <h3>상승과 하락의 명도를 맞춘다</h3>
+        <p>기존 라이트는 상승 5.52:1 / 하락 4.63:1로 상승만 진했다. 한국 시장에서 이건 "빨강이 더 중요하다"는
+          신호를 무의미하게 보낸다. 두 색을 6.06 / 6.12:1로 맞췄다. 어느 쪽도 배경에 묻히지 않고 어느 쪽도 튀지 않는다.</p>
+        <span class="fix">light 6.06 / 6.12 · dark 6.65 / 7.61</span>
+      </div>
+      <div class="dc-dec">
+        <span class="k">결정 3 · 위험의 강도</span>
+        <h3>실주문은 '면적'으로, 주의는 '테두리'로</h3>
+        <p>주문 권한 3단계를 색이 아니라 <b>칠한 면적</b>으로 위계화했다. 차단=무채색 테두리만, DRY-RUN=옅은 면+색 테두리,
+          실주문=솔리드 채움+굵은 글자. 상단 바 하단 가장자리에도 2px 띠가 남아 스크롤해도 상태가 사라지지 않는다.</p>
+        <span class="fix">blocked ⊂ dry ⊂ live · inset 0 -2px 0</span>
+      </div>
+      <div class="dc-dec">
+        <span class="k">결정 4 · 중성은 차갑게</span>
+        <h3>바탕을 warm gray에서 cool slate로</h3>
+        <p>의미색 4종의 hue가 24~260에 흩어져 있어, 난색 바탕(#f7f7f5)은 빨강·주황과 섞여 경계가 흐려진다.
+          색상 250·채도 ≤.004의 차가운 중성으로 바꿔 의미색이 바탕에서 분리되게 했다. 순백 대신 #f3f5f7.</p>
+        <span class="fix">bg #f3f5f7 · panel #ffffff · panel-2 #edeff1</span>
+      </div>
+      <div class="dc-dec">
+        <span class="k">결정 5 · 숫자 처리</span>
+        <h3>전역 tabular-nums, 코드만 예외</h3>
+        <p>표 열이 1px이라도 흔들리면 세로 스캔이 깨진다. body에 <code>font-variant-numeric: tabular-nums</code>를 걸고
+          코드·TR ID만 고정폭 글꼴로 뺐다. 한글 본문은 가변폭(행간 1.55), 종목코드·주문번호는 mono.</p>
+        <span class="fix">body tabular · --font-mono for ids</span>
+      </div>
+      <div class="dc-dec">
+        <span class="k">결정 6 · 밀도 기준선</span>
+        <h3>간격에 2px 하위 스텝을 둔다</h3>
+        <p>4의 배수만으로는 금융 표가 성기다. <code>--pad-cell-y:5px</code>, <code>--h-row:27px</code>,
+          <code>--h-ctl:26px</code>, <code>--h-chip:20px</code>처럼 <b>높이를 토큰으로 고정</b>해, 어느 화면에서도
+          한 화면에 들어가는 행 수가 예측된다. 반경은 2~4px, 표에는 2px.</p>
+        <span class="fix">sp-1..12 (2·4·6·8·10·12·16·20·24·32·40·56)</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 2 ═══ -->
+  <section class="dc-sec" id="s2">
+    <header>
+      <span class="dc-num">02</span><h2>토큰</h2>
+      <span class="dc-hint">표의 대비는 라이트 / 다크 순 · WCAG 2.1</span>
+    </header>
+    <div class="dc-grid2">
+      <div>
+        <h4 class="dc-h4">표면</h4>
+        <table class="dc-tok"><thead><tr><th></th><th>토큰</th><th>용도</th><th class="r">라이트 / 다크</th></tr></thead><tbody><tr><td><span class="dc-sw" style="background:var(--bg)"></span></td><td class="nm">--bg</td><td class="use">앱 바탕</td><td class="r"><span class="faint">—</span></td></tr><tr><td><span class="dc-sw" style="background:var(--panel)"></span></td><td class="nm">--panel</td><td class="use">카드·대화 표면</td><td class="r"><span class="faint">—</span></td></tr><tr><td><span class="dc-sw" style="background:var(--panel-2)"></span></td><td class="nm">--panel-2</td><td class="use">카드 헤더·hover·사용자 턴</td><td class="r"><span class="faint">—</span></td></tr><tr><td><span class="dc-sw" style="background:var(--panel-3)"></span></td><td class="nm">--panel-3</td><td class="use">입력 필드·눌린 면</td><td class="r"><span class="faint">—</span></td></tr><tr><td><span class="dc-sw" style="background:var(--line)"></span></td><td class="nm">--line</td><td class="use">기본 구분선</td><td class="r"><span class="faint">—</span></td></tr><tr><td><span class="dc-sw" style="background:var(--line-soft)"></span></td><td class="nm">--line-soft</td><td class="use">표 행 hairline</td><td class="r"><span class="faint">—</span></td></tr><tr><td><span class="dc-sw" style="background:var(--line-strong)"></span></td><td class="nm">--line-strong</td><td class="use">표 헤더 하단·스크롤바</td><td class="r"><span class="faint">—</span></td></tr><tr><td><span class="dc-sw" style="background:var(--row-alt)"></span></td><td class="nm">--row-alt</td><td class="use">긴 표 짝수행</td><td class="r"><span class="faint">—</span></td></tr><tr><td><span class="dc-sw" style="background:var(--code-bg)"></span></td><td class="nm">--code-bg</td><td class="use">코드 블록</td><td class="r"><span class="faint">—</span></td></tr></tbody></table>
+      </div>
+      <div>
+        <h4 class="dc-h4">글자 · 대비 (panel 기준)</h4>
+        <table class="dc-tok"><thead><tr><th></th><th>토큰</th><th>용도</th><th class="r">라이트 / 다크</th></tr></thead><tbody><tr><td><span class="dc-sw" style="background:var(--ink)"></span></td><td class="nm">--ink</td><td class="use">본문·숫자</td><td class="r"><span class="dc-tokcell"><span class="dc-pass">17.12</span><span class="dc-sl">/</span><span class="dc-pass">14.29</span></span></td></tr><tr><td><span class="dc-sw" style="background:var(--ink-dim)"></span></td><td class="nm">--ink-dim</td><td class="use">라벨·보조 설명</td><td class="r"><span class="dc-tokcell"><span class="dc-pass">6.84</span><span class="dc-sl">/</span><span class="dc-pass">6.87</span></span></td></tr><tr><td><span class="dc-sw" style="background:var(--ink-faint)"></span></td><td class="nm">--ink-faint</td><td class="use">3차 메타·시각</td><td class="r"><span class="dc-tokcell"><span class="dc-pass">5.28</span><span class="dc-sl">/</span><span class="dc-pass">5.23</span></span></td></tr><tr><td><span class="dc-sw" style="background:var(--accent)"></span></td><td class="nm">--accent</td><td class="use">조작·링크·활성 탭</td><td class="r"><span class="dc-tokcell"><span class="dc-pass">6.28</span><span class="dc-sl">/</span><span class="dc-pass">8.75</span></span></td></tr><tr><td><span class="dc-sw" style="background:var(--accent-hover)"></span></td><td class="nm">--accent-hover</td><td class="use">accent hover</td><td class="r"><span class="dc-tokcell"><span class="dc-pass">7.45</span><span class="dc-sl">/</span><span class="dc-pass">11.04</span></span></td></tr><tr><td><span class="dc-sw" style="background:var(--on-accent)"></span></td><td class="nm">--on-accent</td><td class="use">accent 위 글자</td><td class="r"><span class="dc-tokcell"><span class="dc-pass">6.28</span><span class="dc-sl">/</span><span class="dc-pass">8.86</span></span></td></tr></tbody></table>
+      </div>
+      <div>
+        <h4 class="dc-h4">의미색</h4>
+        <table class="dc-tok"><thead><tr><th></th><th>토큰</th><th>용도</th><th class="r">라이트 / 다크</th></tr></thead><tbody><tr><td><span class="dc-sw" style="background:var(--ok)"></span></td><td class="nm">--ok</td><td class="use">연결·성공·개장</td><td class="r"><span class="dc-tokcell"><span class="dc-pass">5.68</span><span class="dc-sl">/</span><span class="dc-pass">8.22</span></span></td></tr><tr><td><span class="dc-sw" style="background:var(--warn)"></span></td><td class="nm">--warn</td><td class="use">주의·DRY-RUN</td><td class="r"><span class="dc-tokcell"><span class="dc-pass">5.62</span><span class="dc-sl">/</span><span class="dc-pass">8.98</span></span></td></tr><tr><td><span class="dc-sw" style="background:var(--bad)"></span></td><td class="nm">--bad</td><td class="use">실패·오류 (wine)</td><td class="r"><span class="dc-tokcell"><span class="dc-pass">8.02</span><span class="dc-sl">/</span><span class="dc-pass">6.66</span></span></td></tr><tr><td><span class="dc-sw" style="background:var(--danger)"></span></td><td class="nm">--danger</td><td class="use">실주문 배너 (흰 글자)</td><td class="r"><span class="dc-tokcell"><span class="dc-pass">8.99</span><span class="dc-sl">/</span><span class="dc-pass">5.43</span></span></td></tr><tr><td><span class="dc-sw" style="background:var(--danger-hover)"></span></td><td class="nm">--danger-hover</td><td class="use">배너 hover (흰 글자)</td><td class="r"><span class="dc-tokcell"><span class="dc-pass">12.47</span><span class="dc-sl">/</span><span class="dc-pass">5.03</span></span></td></tr><tr><td><span class="dc-sw" style="background:var(--up)"></span></td><td class="nm">--up</td><td class="use">상승 — 한국 관례</td><td class="r"><span class="dc-tokcell"><span class="dc-pass">6.06</span><span class="dc-sl">/</span><span class="dc-pass">6.65</span></span></td></tr><tr><td><span class="dc-sw" style="background:var(--down)"></span></td><td class="nm">--down</td><td class="use">하락 — 한국 관례</td><td class="r"><span class="dc-tokcell"><span class="dc-pass">6.12</span><span class="dc-sl">/</span><span class="dc-pass">7.61</span></span></td></tr></tbody></table>
+      </div>
+      <div>
+        <h4 class="dc-h4">방향 · 위험</h4>
+        <table class="dc-tok"><thead><tr><th></th><th>토큰</th><th>용도</th><th class="r">라이트 / 다크</th></tr></thead><tbody><tr><td><span class="dc-sw" style="background:var(--ok-bg)"></span></td><td class="nm">--ok-bg</td><td class="use">성공 옅은 면</td><td class="r"><span class="faint">—</span></td></tr><tr><td><span class="dc-sw" style="background:var(--warn-bg)"></span></td><td class="nm">--warn-bg</td><td class="use">주의 옅은 면</td><td class="r"><span class="faint">—</span></td></tr><tr><td><span class="dc-sw" style="background:var(--bad-bg)"></span></td><td class="nm">--bad-bg</td><td class="use">실패 옅은 면</td><td class="r"><span class="faint">—</span></td></tr><tr><td><span class="dc-sw" style="background:var(--accent-bg)"></span></td><td class="nm">--accent-bg</td><td class="use">accent 옅은 면</td><td class="r"><span class="faint">—</span></td></tr><tr><td><span class="dc-sw" style="background:var(--accent-line)"></span></td><td class="nm">--accent-line</td><td class="use">accent 테두리</td><td class="r"><span class="faint">—</span></td></tr><tr><td><span class="dc-sw" style="background:var(--accent-ring)"></span></td><td class="nm">--accent-ring</td><td class="use">포커스 링</td><td class="r"><span class="faint">—</span></td></tr></tbody></table>
+      </div>
+    </div>
+    <p class="dc-prose" style="margin-top:var(--sp-6)">
+      대비는 모두 <b>본문 배경(panel)</b> 기준으로 계산했다. AA 본문 기준 4.5:1을 전 항목이 넘고,
+      <code>--ink-dim</code>은 6.8:1로 보조 텍스트 여유를 남겼다. 옅은 면(<code>*-bg</code>)은 면 위 글자가
+      4.9~7.5:1이 되도록 각각 따로 계산했다 — 반전이 아니라 별도 설계다.
+    </p>
+  </section>
+
+  <!-- ═══ 3 ═══ -->
+  <section class="dc-sec" id="s3">
+    <header>
+      <span class="dc-num">03</span><h2>컴포넌트</h2>
+      <span class="dc-hint">실제 규칙으로 렌더된 스펙 · 클래스명은 기존 JS와 동일</span>
+    </header>
+
+    <!-- 상단 바 -->
+    <div class="dc-spec">
+      <div class="cap">상단 바 · sticky · 주문 권한은 칩 + 하단 2px 띠로 이중 표시<span class="cl">header.hdr · .chip · .order-chip</span></div>
+      <div class="stage on-panel tight hdr-demo">
+        <header class="hdr">
+          <div class="brand">
+            <span class="mark">K</span>
+            <span>한국주식 에이전트</span>
+            <span class="env">real</span>
+          </div>
+          <span class="acct">1234****-01</span>
+          <span class="sep"></span>
+          <span class="chip"><span class="dot on"></span>장중 09:41</span>
+          <span class="chip"><span class="dot on"></span>DB 연결</span>
+          <span class="order-chip live"><span class="dot" style="background:currentColor"></span>실주문 가능</span>
+          <span class="spacer"></span>
+          <select aria-label="LLM 공급자"><option>claude</option><option>ollama</option><option>mock</option></select>
+          <span class="chip">claude-sonnet-4.5</span>
+          <button>문맥 초기화</button>
+        </header>
+      </div>
+    </div>
+
+    <!-- 주문 권한 -->
+    <div class="dc-spec">
+      <div class="cap">주문 권한 3단계 — 같은 톤으로 칠하면 안 되는 유일한 요소<span class="cl">.order-chip.blocked / .dry / .live · .banner</span></div>
+      <div class="stage on-panel">
+        <div class="dc-split">
+          <div>
+            <p class="dc-lab">기본값 · 조용함</p>
+            <span class="order-chip blocked">주문 차단</span>
+            <div class="banner info" style="margin-top:var(--sp-4)">
+              <span class="sym">·</span><span>주문 API가 호출되지 않습니다. 주문은 거부됩니다.</span>
+            </div>
+          </div>
+          <div>
+            <p class="dc-lab">검증만 · 중간 강도</p>
+            <span class="order-chip dry">DRY-RUN</span>
+            <div class="banner warn" style="margin-top:var(--sp-4)">
+              <span class="sym">~</span><span><b>검증 모드입니다.</b> 한도는 실제로 검사하지만 전송되지 않습니다.</span>
+            </div>
+          </div>
+          <div>
+            <p class="dc-lab">돈이 나감 · 최고 강도</p>
+            <span class="order-chip live"><span class="dot" style="background:currentColor"></span>실주문 가능</span>
+            <div class="banner danger" style="margin-top:var(--sp-4)">
+              <span class="sym">!</span><span><b>실주문이 켜져 있습니다.</b> 실제 계좌로 전송됩니다.</span>
+            </div>
+          </div>
+        </div>
+        <div class="dc-prose" style="margin-top:var(--sp-6);font-size:var(--fs-12)">
+          <p>두 배너의 톤이 다른 이유: 실주문은 <b>솔리드 danger 채움</b>(흰 글자 8.99:1)으로 화면에서 가장 무거운 면을 갖고,
+          설정 불일치는 <b>옅은 warn 면 + 테두리</b>로 머문다. 무게가 다르면 학습된다. 배너는 <code>role="alert"</code>(위험) /
+          <code>role="status"</code>(주의)로 나눈다.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 칩 / 태그 / 점 -->
+    <div class="dc-spec">
+      <div class="cap">칩 · 태그 · 점<span class="cl">.chip.ok/.warn/.bad · .tag · .tag.money · .dot.on/.off/.hot</span></div>
+      <div class="stage on-panel">
+        <div class="dc-stack">
+          <div class="dc-row">
+            <span class="chip">중립</span>
+            <span class="chip ok"><span class="dot on"></span>연결됨</span>
+            <span class="chip warn">주의</span>
+            <span class="chip bad">거부</span>
+            <span class="chip"><span class="dot off"></span>마감</span>
+            <span class="chip"><span class="dot hot"></span>실시간</span>
+          </div>
+          <div class="dc-row">
+            <span class="tag">quote_batch</span>
+            <span class="tag">005930</span>
+            <span class="tag">TR: FHKST01010100</span>
+            <span class="tag money">order_submit</span>
+            <span class="muted">— 주문 계열 태그는 warn 면으로 분리</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 버튼 / 입력 -->
+    <div class="dc-spec">
+      <div class="cap">버튼 · 셀렉트 · 입력<span class="cl">button.primary / .stop / :disabled / .icon · select · textarea</span></div>
+      <div class="stage on-panel">
+        <div class="dc-split">
+          <div class="dc-stack">
+            <div class="dc-row">
+              <button>기본</button>
+              <button class="primary">전송</button>
+              <button class="stop">중단</button>
+              <button disabled>비활성</button>
+              <button class="icon" title="새로고침">↻</button>
+            </div>
+            <div class="dc-row">
+              <select><option>최대 4턴</option><option>최대 8턴</option></select>
+              <span class="chip">경과 23.4s</span>
+              <span class="faint" style="font-size:var(--fs-11)">Ctrl+Enter 전송</span>
+            </div>
+          </div>
+          <div>
+            <textarea rows="2" placeholder="질문을 입력하세요">삼성전자 지금 눌림인지 봐줘.</textarea>
+            <div class="hints">
+              <button class="dc-hint">오늘 시황 요약</button>
+              <button class="dc-hint">보유종목 손익</button>
+              <button class="dc-hint">리스크 여유</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 대화 -->
+    <div class="dc-spec">
+      <div class="cap">대화 턴 · 추론 요약 · 도구 호출 행<span class="cl">.turn(.user) · details.think · .ev(.fail/.money) · .spin</span></div>
+      <div class="stage">
+        <div class="dc-stack">
+          <div class="turn user">
+            <div class="who">USER <span class="stamp">09:38</span></div>
+            <div class="content">삼성전자 지금 상황 어때?
+괜찮으면 10주만 사줘.</div>
+          </div>
+          <div class="turn">
+            <div class="who">AGENT <span class="stamp">09:38</span></div>
+            <div class="content">
+              <div class="progress">
+                <span class="spin"></span><span>도구 실행 중</span>
+                <span class="el">23.4s</span><span class="spacer"></span><span class="faint">7 / 7</span>
+              </div>
+              <details class="think">
+                <summary>추론 요약 · 812 토큰</summary>
+                <div class="think-body"><p>현재가와 일봉 흐름을 먼저 확인하고, 20일선 대비 위치로 눌림 여부를 판단한다. 주문 전에 risk_check로 단일주문 한도를 확인해야 한다.</p></div>
+              </details>
+              <div class="ev"><span class="sym">✓</span><span class="nm">quote_batch</span><span class="args">["005930","000660"]</span><span class="ms">0.4s</span></div>
+              <div class="ev"><span class="sym">✓</span><span class="nm">bars_daily</span><span class="args">005930 · 120거래일</span><span class="ms">1.2s</span></div>
+              <div class="ev fail">
+                <span class="sym">✗</span><span class="nm">db_query</span><span class="args">SELECT ... FROM daily_bars WHERE ts &gt;= '2024-01-01'</span><span class="ms">8.0s</span>
+                <span class="err">psycopg2.OperationalError: statement_timeout 8000ms 초과. 90일로 축소해 재조회.</span>
+              </div>
+              <div class="ev money"><span class="sym">✓</span><span class="nm">order_submit</span><span class="args">005930 매수 5주 지정가 186,200원</span><span class="ms">0.6s</span></div>
+              <div class="ev money fail">
+                <span class="sym">✗</span><span class="nm">order_submit</span><span class="args">005930 매수 10주 지정가 186,200원</span><span class="ms">0.2s</span>
+                <span class="err">거부: 단일주문 한도 초과 — 1,862,000원 &gt; 1,000,000원. 주문은 전송되지 않았습니다.</span>
+              </div>
+            </div>
+            <div class="foot">
+              <span>4턴 · 도구 7회 · 토큰 in=22,255 out=1,206</span>
+              <span class="spacer"></span><span class="chip warn" style="height:18px">응답 잘림</span>
+            </div>
+          </div>
+        </div>
+        <p class="dc-lab" style="margin-top:var(--sp-5);margin-bottom:0">
+          네 번째 행이 주문 계열 성공(노란 레일), 다섯 번째가 주문 계열 실패(빨간 레일). 성공/실패는 배경으로, 주문 여부는 왼쪽 레일로 — 두 축이 겹치지 않는다.
+        </p>
+      </div>
+    </div>
+
+    <!-- 마크다운 -->
+    <div class="dc-spec">
+      <div class="cap">마크다운 본문 · 표는 자체 스크롤 컨테이너<span class="cl">.md · .tbl · td.num</span></div>
+      <div class="stage on-panel">
+        <div class="md">
+          <h3>삼성전자 (005930) — 눌림목 판정</h3>
+          <p><strong>현재가 186,200원</strong>, 전일 대비 <span class="up">+4,300원 <span class="arw">▲</span> +2.35%</span>. 거래량은 20일 평균의 1.8배입니다.</p>
+          <div class="tbl">
+            <table>
+              <caption>09:41 실시간 · 지표는 일봉 종가 기준</caption>
+              <thead><tr><th>항목</th><th class="num">값</th><th class="num">20일 평균</th><th>판정</th></tr></thead>
+              <tbody>
+                <tr><td>현재가</td><td class="num">186,200원</td><td class="num">179,850원</td><td>—</td></tr>
+                <tr><td>등락률</td><td class="num"><span class="up">+2.35%</span></td><td class="num">—</td><td><span class="up">상승</span></td></tr>
+                <tr><td>RSI(14)</td><td class="num">44.62</td><td class="num">51.30</td><td>중립 하단</td></tr>
+                <tr><td>MACD</td><td class="num">-412</td><td class="num">-388</td><td>약한 음전</td></tr>
+                <tr><td>거래량</td><td class="num">12,480,000</td><td class="num">6,930,000</td><td>1.80배</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul>
+            <li><strong>눌림목이라 보기 어렵습니다.</strong> 20일선 위 +2.6%로 이미 이탈했습니다.</li>
+            <li>당일 손익이 <span class="down">-312,400원</span>인 상태에서 추격 매수는 권하지 않습니다.</li>
+          </ul>
+          <p><code>order_submit</code>은 <strong>거부</strong>되었습니다 — 1,862,000원이 한도 1,000,000원을 넘습니다.</p>
+          <pre><code>{"ok": false, "code": "LIMIT_SINGLE_ORDER",
+ "detail": {"requested": 1862000, "limit": 1000000}}</code></pre>
+          <hr>
+          <p><em>한도 내로 줄이면 최대 5주(931,000원)까지 가능합니다.</em></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 패널 -->
+    <div class="dc-spec">
+      <div class="cap">우측 패널 카드 4종<span class="cl">.card > h2 · table.kv · table.hold td.n · .jrow · .tabs · .toollist</span></div>
+      <div class="stage">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--sp-4);align-items:start">
+
+          <section class="card">
+            <h2>계좌 <span class="meta">09:41</span><span class="spacer"></span><button class="icon" title="새로고침">↻</button></h2>
+            <div class="cbody">
+              <table class="kv">
+                <tr><th>총평가금액</th><td class="strong">48,326,500원</td></tr>
+                <tr><th>주문가능현금</th><td>12,480,000원</td></tr>
+                <tr><th>평가손익</th><td><span class="up">+1,284,300원 +2.73%</span></td></tr>
+                <tr><th>당일손익</th><td><span class="down">-312,400원 <span class="arw">▼</span> -0.64%</span></td></tr>
+              </table>
+              <table class="hold" style="margin-top:var(--sp-5)">
+                <thead><tr><th>보유종목</th><th class="n">수량</th><th class="n">평가금액</th><th class="n">손익률</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="sn">삼성전자</span><span class="sc">005930</span></td><td class="n">42</td><td class="n">7,820,400</td><td class="n up">+3.12%</td></tr>
+                  <tr><td><span class="sn">NAVER</span><span class="sc">035420</span></td><td class="n">25</td><td class="n">4,487,500</td><td class="n down">-2.57%</td></tr>
+                  <tr><td><span class="sn">현대차</span><span class="sc">005380</span></td><td class="n">16</td><td class="n">3,368,000</td><td class="n down">-0.88%</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="card">
+            <h2>리스크 한도 <span class="meta">config.yaml</span><span class="spacer"></span><button class="icon" title="새로고침">↻</button></h2>
+            <div class="cbody">
+              <table class="kv">
+                <tr><th>단일주문 최대</th><td>1,000,000원</td></tr>
+                <tr><th>종목당 한도</th><td>3,000,000원</td></tr>
+                <tr><th>일일 상한</th><td>5,000,000원</td></tr>
+                <tr><th>일손실 한도</th><td class="down">-300,000원</td></tr>
+                <tr><th>시장가 허용</th><td><span class="chip bad" style="height:18px">불가</span></td></tr>
+                <tr><th>장중 제한</th><td>09:05~15:20</td></tr>
+              </table>
+            </div>
+          </section>
+
+          <section class="card">
+            <h2>기록<span class="spacer"></span><button class="icon" title="새로고침">↻</button></h2>
+            <div class="tabs" role="tablist">
+              <button role="tab" aria-selected="true">저널 <span class="count">128</span></button>
+              <button role="tab" aria-selected="false">도구 <span class="count">22</span></button>
+            </div>
+            <div class="jlist">
+              <div class="jrow money"><span class="t">09:42</span><span class="e">ORDER_SUBMIT</span><span class="d">005930 매수 5주 접수</span></div>
+              <div class="jrow risk"><span class="t">09:41</span><span class="e">ORDER_REJECT</span><span class="d">단일주문 한도 초과</span></div>
+              <div class="jrow"><span class="t">09:41</span><span class="e">DB_TIMEOUT</span><span class="d">db_query 8.0s → 90일</span></div>
+              <div class="jrow"><span class="t">09:40</span><span class="e">RISK_PASS</span><span class="d">005930 qty=10</span></div>
+              <div class="jrow"><span class="t">09:38</span><span class="e">TURN_START</span><span class="d">"삼성전자 어때?"</span></div>
+              <div class="jrow"><span class="t">09:31</span><span class="e">QUOTE_OK</span><span class="d">실시간 재연결</span></div>
+            </div>
+          </section>
+
+          <section class="card">
+            <h2>도구 <span class="meta">22</span><span class="spacer"></span><button class="icon" title="새로고침">↻</button></h2>
+            <div style="padding:var(--sp-4) var(--sp-5) var(--sp-5)">
+              <div class="tlgroup"><b>조회 · 20</b></div>
+              <div class="toollist">
+                <span class="tag">quote_price</span><span class="tag">quote_batch</span>
+                <span class="tag">bars_daily</span><span class="tag">ind_rsi</span>
+                <span class="tag">ind_macd</span><span class="tag">db_query</span>
+                <span class="tag">risk_check</span><span class="tag">portfolio_read</span>
+              </div>
+              <div class="tlgroup"><b>주문 · 2</b></div>
+              <div class="toollist">
+                <span class="tag money">order_submit</span><span class="tag money">order_cancel</span>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- 타이포 -->
+    <div class="dc-spec">
+      <div class="cap">타이포 스케일 · Pretendard 우선, 없으면 OS 한글 폰트<span class="cl">--fs-11 … --fs-30</span></div>
+      <div class="stage on-panel">
+        <div class="dc-type-row"><span class="sp">--fs-30</span><span style="font-size:var(--fs-30);font-weight:var(--fw-semi);letter-spacing:var(--ls-tight);line-height:var(--lh-num)">48,326,500원</span><span class="tb">30px · 600 · 총평가</span></div>
+        <div class="dc-type-row"><span class="sp">--fs-19</span><span style="font-size:var(--fs-19);font-weight:var(--fw-semi);letter-spacing:-.018em">삼성전자 눌림목 판정</span><span class="tb">19px · 600 · 섹션</span></div>
+        <div class="dc-type-row"><span class="sp">--fs-16</span><span style="font-size:var(--fs-16);font-weight:var(--fw-semi)">카드 제목</span><span class="tb">16px · 600</span></div>
+        <div class="dc-type-row"><span class="sp">--fs-14</span><span style="font-size:var(--fs-14);font-weight:var(--fw-semi)">마크다운 h3 · 강조 본문</span><span class="tb">14px · 600</span></div>
+        <div class="dc-type-row"><span class="sp">--fs-13</span><span style="font-size:var(--fs-13)">본문. 숫자 186,200원과 영문 RSI 44.62가 섞인다.</span><span class="tb">13px · 400</span></div>
+        <div class="dc-type-row"><span class="sp">--fs-12</span><span style="font-size:var(--fs-12);color:var(--ink-dim)">표 셀 · 도구 행 · 칩</span><span class="tb">12px · 400</span></div>
+        <div class="dc-type-row"><span class="sp">--fs-11</span><span style="font-size:var(--fs-11);font-family:var(--font-mono);color:var(--ink-faint)">TR: FHKST01010100 · 005930 · 09:41</span><span class="tb">11px · mono</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 4 ═══ -->
+  <section class="dc-sec" id="s4">
+    <header>
+      <span class="dc-num">04</span><h2>접근성 메모</h2>
+      <span class="dc-hint">계산값 · 본문 배경 기준</span>
+    </header>
+    <div class="dc-prose">
+      <p><strong>대비.</strong> 라이트 — 본문 <code>--ink</code> 17.1:1, 보조 <code>--ink-dim</code> 6.8:1,
+       3차 <code>--ink-faint</code> 5.3:1(panel) / 4.6:1(panel-2). 다크 — 14.3:1 / 6.9:1 / 5.2:1.
+       의미색 6종은 라이트 5.6~8.0:1, 다크 5.4~9.0:1. 모두 AA(4.5:1)를 넘는다.
+       옅은 면 위 글자는 tint별로 4.9~7.5:1이 되도록 따로 계산했다.</p>
+      <p><strong>실패를 색으로만 표시하지 않기.</strong> <code>.ev.fail</code>은 배경 톤 + <code>✗</code> 기호 +
+       오류 메시지가 함께 간다. 빨강 계열이 힘을 잃지 않도록 <code>--danger</code>(실주문)만 솔리드 채움을 쓰고,
+       실패는 옅은 면 + 기호로 머문다 — 두 위험이 같은 무게로 보이면 둘 다 무시된다.</p>
+      <p><strong>색 없이 방향 읽기.</strong> 상승/하락은 항상 <b>부호 + 숫자</b>가 본체이고 색은 보조다 —
+       <code>+2.35%</code> / <code>-2.57%</code>. 여기에 <span class="arw">▲▼</span>를 붙이면 흑백 인쇄·적록색약·모니터
+       캘리브레이션 어디서도 판독된다. 표에서는 판정 열에 "상승"/"하락" 같은 <b>문자</b>를 한 번 더 둔다.
+       색만으로 방향을 전달하는 요소를 새로 만들지 말 것.</p>
+      <p><strong>포커스.</strong> <code>:focus-visible</code>에 2px accent 외곽선 + 2px 오프셋. 입력 필드는
+      3px <code>--accent-ring</code> 헤일로를 함께 써서 어두운 배경에서도 링이 보이게 했다. 마우스 클릭에는 링을 띄우지 않는다.
+       키보드만 쓰는 흐름(입력 → 전송 → 표 스크롤)이 끊기지 않도록 <code>textarea</code>는 <code>:focus</code>에서도 테두리 색을 바꾼다.</p>
+      <p><strong>모션.</strong> <code>prefers-reduced-motion</code>에서 전환을 1ms로, 점멸을 정지. 회전 스피너만 남긴다 —
+      0으로 만들면 "멈춘 건지 진행 중인지"를 알 수 없기 때문. 상태를 알리는 회전 외의 애니메이션은 넣지 않았다.</p>
+      <p><strong>중요 정보의 이중화.</strong> 주문 권한은 칩 + 상단 띠 + 배너 세 곳에 나타난다. 하나가 잘려도
+       두 곳이 남는다. 실주문 배너는 <code>role="alert"</code>, 주의 배너는 <code>role="status"</code>.</p>
+    </div>
+  </section>
+
+  <!-- ═══ 5 ═══ -->
+  <section class="dc-sec" id="s5">
+    <header>
+      <span class="dc-num">05</span><h2>적용 가이드</h2>
+      <span class="dc-hint">교체 전에 읽을 것</span>
+    </header>
+    <div class="dc-prose" style="margin-bottom:var(--sp-6)">
+      <p><strong>바뀌는 것.</strong> ① <code>--accent</code>가 파랑에서 <b>청록</b>으로 간다 — 버튼·링크·활성 탭·포커스가
+        전부 청록이 된다. 하락 파랑과 헷갈리지 않게 된 대신, "파란 버튼"이라는 익숙함은 사라진다.
+        ② <code>--bad</code>가 <b>자주빛</b>이 된다 — 실패 행이 상승색과 헷갈리지 않는다. 딱딱해 보이면 이 한 값만
+        조정하되, hue 24(상승)에서 60° 이상 떨어뜨릴 것.
+        ③ <code>--danger</code>가 새로 생긴다(실주문 배너 전용). ④ 반경이 2~4px로 작아지고 표는 2px.
+        ⑤ <code>--ink-faint</code>가 진해진다(2.8:1 → 5.3:1) — 3차 정보가 더 읽힌다.</p>
+      <p><strong>주의할 것.</strong> 새 클래스 <code>.order-chip</code>, <code>.banner.danger</code>, <code>.banner.info</code>,
+       <code>.ev .err</code>, <code>.ev.money</code>, <code>.jlist</code>, <code>.tlgroup</code>, <code>.arw</code>,
+       <code>.mark</code>가 추가됐다. 기존 클래스명은 <b>하나도 바꾸지 않았다</b> — JS가 참조하는 이름 그대로다.
+       <code>.ev</code>는 이제 <code>display:grid</code>다. 기존에 <code>.ev</code> 안에 <code>span</code> 4개를
+       순서대로 넣던 구조라면 그대로 동작하지만, <code>.err</code>를 넣을 때는 <code>grid-column:2/-1</code>이
+       자동 적용되므로 별도 래퍼가 필요 없다. <code>table.kv</code>는 <code>th</code>가 라벨이라는 전제다.</p>
+    </div>
+
+    <div class="dc-callout" style="margin-bottom:var(--sp-7)">
+      <span class="lg">단일 진실 공급원</span>
+      다크 토큰이 두 블록(<code>@media</code> 안, <code>[data-theme="dark"]</code>)에 중복 정의돼 있다.
+      CSS만으로는 한 곳에 모을 수 없어서다. <b>값을 고칠 때 반드시 두 블록을 함께 고칠 것.</b>
+      빌드가 없는 제약에서 유일하게 남는 위험 지점이다.
+    </div>
+
+    <h4 class="dc-h4">직접 확인해야 할 것</h4>
+    <ul class="dc-check">
+      <li><b>Pretendard가 실제로 설치·서빙되는지.</b> 외부 리소스 0 제약 때문에 웹폰트를 넣지 않았다. 로컬 설치나 사내 서버에서
+        <code>@font-face</code>로 물린다면 <code>--font-ui</code> 맨 앞에 그 이름을 넣을 것. 지금은 없으면 Apple SD Gothic Neo /
+        Malgun Gothic으로 강등된다.</li>
+      <li><b>가변폭 숫자가 표에서 흔들리지 않는지.</b> <code>--font-num</code>은 일단 본문 글꼴을 쓴다(tabular-nums로 고정폭 숫자).
+        Pretendard의 tabular 숫자 폭이 마음에 안 들면 <code>--font-num</code>만 mono로 바꾸면 표 전체가 바뀐다.</li>
+      <li><b>실주문 배너가 장중 8시간 견디는지.</b> 솔리드 danger는 가장 무거운 면이다. 하루 종일 켜 두고 피로하면
+        배너를 한 줄 높이로 줄이고 칩·띠에만 의존하는 안을 택할 것 (지금은 34px).</li>
+      <li><b>저널 100줄 스크롤 성능.</b> <code>.jlist</code>는 단순 overflow다. 100줄은 문제없고, 500줄을 넘으면
+        가상화가 필요하다.</li>
+      <li><b>1400px 미만에서 우측 패널 폭.</b> 1000~1400px 구간은 300px 고정이다. 여기서 <code>table.hold</code>의
+        종목명이 잘리면 <code>--w-panel</code>을 320px로 올리거나 손익률 열을 접을 것.</li>
+      <li><b>다크에서 <code>--danger</code> 위 흰 글자.</b> 7.3:1로 통과하지만, 실내 조도가 높은 낮에는
+        <code>--bad-bg</code>+테두리 조합이 더 편할 수 있다. 취향 문제이니 눈으로 보고 정할 것.</li>
+    </ul>
+  </section>
+
+  <!-- ═══ 6 ═══ -->
+  <section class="dc-sec" id="s6">
+    <header>
+      <span class="dc-num">06</span><h2>복사용 CSS</h2>
+      <span class="dc-hint">한 블록 통째로 · 기존 &lt;style&gt; 교체</span>
+    </header>
+    <p class="dc-prose">
+      토큰 → 다크 → 베이스 → 레이아웃 → 컴포넌트 순서다. 그대로 <code>&lt;style&gt;</code> 블록에 붙이면 된다.
+      문서 셸 스타일은 포함돼 있지 않다.
+    </p>
+    <div class="dc-code">
+      <div class="bar">
+        <span>ds-system.css</span>
+        <span id="cssLines" class="faint"></span>
+        <span class="spacer"></span>
+        <button id="copyBtn" style="height:22px;font-size:var(--fs-11)">전체 복사</button>
+      </div>
+      <pre><code id="cssOut"></code></pre>
+    </div>
+    <div class="dc-foot">
+      <span>K-Stock Agent DS v1.2</span>
+      <span>single file · no build · no external assets</span>
+      <span>contrast computed in OKLCH → sRGB</span>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function(){
+  /* ── 테마 ── */
+  var root = document.documentElement;
+  var themes = ['dark','light'];
+  var ti = 0;
+  document.getElementById('themeBtn').addEventListener('click', function(){
+    ti = (ti + 1) % themes.length;
+    root.setAttribute('data-theme', themes[ti]);
+    });
+
+  /* ── CSS 출력 ── */
+  var css = document.getElementById('sys').textContent
+    .replace(/^\n+/, '')
+    .replace(/\s+$/, '');
+  document.getElementById('cssOut').textContent = css;
+  document.getElementById('cssLines').textContent = css.split('\n').length + ' lines';
+
+  /* ── 복사 ── */
+  var btn = document.getElementById('copyBtn');
+  btn.addEventListener('click', function(){
+    var done = function(ok){
+      btn.textContent = ok ? '복사됨' : 'Ctrl+C로 복사';
+      setTimeout(function(){ btn.textContent = '전체 복사'; }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(css).then(function(){ done(true); }, function(){ done(false); });
+    } else {
+      var r = document.createRange();
+      r.selectNodeContents(document.getElementById('cssOut'));
+      var s = window.getSelection();
+      s.removeAllRanges(); s.addRange(r);
+      done(false);
+    }
+  });
+})();
+</script>
+</body>
+</html>

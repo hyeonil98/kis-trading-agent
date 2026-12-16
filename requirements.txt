@@ -1,0 +1,11 @@
+anthropic>=0.69.0
+requests>=2.32.0
+PyYAML>=6.0
+python-dotenv>=1.0.0
+PyMySQL>=1.1.1  # 1.1.0 은 CVE-2024-36039
+
+# 웹 API 서버 (python -m agent.cli web). 화면은 frontend/ (npm)
+flask>=3.0
+
+# 개발
+pytest>=8.0.0

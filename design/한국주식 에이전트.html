@@ -1,0 +1,1818 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>한국주식 에이전트</title>
+<style>/* ════════════════════════════════════════════════════════════════════════
+   K-STOCK AGENT · DESIGN SYSTEM  v1.0
+   단일 <style> 블록 · 외부 리소스 0 · 컴포넌트는 토큰만 참조
+   순서: 1 토큰(라이트) · 2 다크 · 3 베이스 · 4 레이아웃 · 5 컴포넌트
+   ════════════════════════════════════════════════════════════════════════ */
+
+/* ────────────────────────────────────────────────────────────────────────
+   1. 토큰 · 라이트
+   ──────────────────────────────────────────────────────────────────────── */
+:root{
+  color-scheme: light;
+
+  /* 표면 — cool-slate(색상 250, 채도 ≤ .004). 의미색이 바탕에 먹히지 않게 중성은 차갑게 */
+  --bg:           #f3f5f7;   /* 앱 바탕 */
+  --panel:        #ffffff;   /* 카드·대화 표면 */
+  --panel-2:      #edeff1;   /* 카드 헤더·행 hover·사용자 턴 */
+  --panel-3:      #f7f8fa;   /* 입력 필드·눌린 면 */
+  --line:         #d3d7dc;   /* 기본 구분선·테두리 */
+  --line-soft:    #e6e9ec;   /* 표 행 hairline, 카드 내부 구분 */
+  --line-strong:  #c7cdd3;   /* 표 헤더 하단, 스크롤바 썸 */
+  --row-alt:      #f8f9fa;   /* 긴 표 짝수행 (행 추적용) */
+  --code-bg:      #f1f3f5;   /* 코드 블록·인라인 코드 */
+
+  /* 글자 — ink 17.1:1 · dim 6.8:1 · faint 5.3:1 (panel 기준) */
+  --ink:          #181c21;   /* 본문·숫자 */
+  --ink-dim:      #565b62;   /* 라벨·보조 설명 */
+  --ink-faint:    #686c72;   /* 3차 메타(시각·소요시간·종목코드) */
+  --ink-inv:      #ffffff;   /* 어두운 면 위 글자 */
+
+  /* 의미색 — 모두 panel 위 5.5:1 이상. 색은 보조, 부호·기호가 1차 */
+  --accent:       #076b6f;   /* 조작(버튼·링크·활성 탭). 청록 — 파랑(--down)과 분리 */
+  --accent-hover: #005f63;   /* accent hover/active */
+  --accent-bg:    #e1f6f7;   /* accent 계열 옅은 면 */
+  --accent-line:  #a7dddf;   /* accent 계열 테두리 */
+  --accent-ring:  #d0edee;   /* 포커스 링(3px) */
+  --on-accent:    #ffffff;   /* accent 채움 위 글자 */
+
+  --ok:           #2f7442;   /* 연결됨·성공·개장 */
+  --ok-bg:        #e7f6e9;
+  --ok-line:      #b8dcbe;
+
+  --warn:         #8f5d04;   /* 주의·DRY-RUN·설정 불일치 */
+  --warn-bg:      #fcefdf;
+  --warn-line:    #e8ccaa;
+
+  --bad:          #6e4454;   /* 실패·오류. hue 355 · 저채도(Δh 329° from --up) */
+  --bad-bg:       #fcf3f6;   /* 극히 옅게 — 핑크로 보이면 실패가 '경고'로 읽힌다 */
+  --bad-line:     #ead9df;
+
+  --danger:       #842a23;   /* 실주문 배너 채움(솔리드) */
+  --danger-hover: #6c0910;
+  --on-danger:    #ffffff;   /* 흰 글자 9.0:1 (danger) / 12.5:1 (hover) */
+
+  /* 시장 방향 — 한국 관례. 상승=빨강, 하락=파랑. 절대 반전 금지 */
+  --up:           #ba2a31;   /* 상승·매수우위. 두 색 대비를 6.0:1로 맞춤 */
+  --down:         #2460b7;   /* 하락·매도우위 */
+
+  /* 타이포 — Pretendard 우선, 없으면 OS 한글 폰트로 자연 강등 */
+  --font-ui:  "Pretendard", Pretendard, "Pretendard Variable", -apple-system,
+              BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic",
+              "맑은 고딕", "Noto Sans KR", "Segoe UI", sans-serif;
+  --font-mono: "SFMono-Regular", "D2Coding", Menlo, Consolas,
+               "Liberation Mono", "Courier New", monospace;
+  --font-num: var(--font-ui);   /* 숫자는 가변폭 본문 + tabular(고정폭 숫자) */
+  --fs-11: .6875rem;  /* 태그·표 헤더·who — 11px */
+  --fs-12: .75rem;    /* 보조 본문·도구 행·표 셀 — 12px */
+  --fs-13: .8125rem;  /* 기본 본문·마크다운 — 13px */
+  --fs-14: .875rem;   /* 강조 본문·h3 — 14px */
+  --fs-16: 1rem;      /* 카드 제목·섹션 */
+  --fs-19: 1.1875rem;
+  --fs-24: 1.5rem;    /* 지표 큰 숫자 */
+  --fs-30: 1.875rem;  /* 총평가금액 등 최상위 숫자 */
+  --lh-tight: 1.28;   /* 제목 */
+  --lh-num: 1.22;     /* 큰 숫자 */
+  --lh-body: 1.55;    /* 한글 본문 — 영문보다 넉넉히 */
+  --lh-md: 1.68;      /* 마크다운 문단 */
+  --fw-reg: 400;
+  --fw-med: 500;
+  --fw-semi: 600;
+  --fw-bold: 700;
+  --ls-tight: -.012em;  /* 큰 숫자·제목 */
+  --ls-wide: .06em;     /* 대문자 라벨 */
+
+  /* 간격 — 2px 하위 스텝 포함. 조밀한 표를 위해 4의 배수만 쓰지 않는다 */
+  --sp-1: 2px;   --sp-2: 4px;   --sp-3: 6px;   --sp-4: 8px;
+  --sp-5: 10px;  --sp-6: 12px;  --sp-7: 16px;  --sp-8: 20px;
+  --sp-9: 24px;  --sp-10: 32px; --sp-11: 40px; --sp-12: 56px;
+  --pad-card: var(--sp-6);      /* 카드 본문 여백 */
+  --pad-cell-y: 5px;            /* 표 셀 세로 */
+  --pad-cell-x: 9px;            /* 표 셀 가로 */
+  --gap-turn: var(--sp-6);      /* 턴 사이 */
+
+  /* 반경 — 데이터 표면은 날카롭게. 6px를 넘기지 않는다 */
+  --r-1: 2px;    /* 태그·인라인 코드 */
+  --r-2: 3px;    /* 버튼·입력·칩·카드 */
+  --r-3: 4px;    /* 큰 카드·배너 */
+  --r-4: 6px;    /* 오버레이 */
+  --r-full: 999px; /* 점(dot) 전용 */
+
+  /* 높이 — 밀도 기준선 */
+  --hdr-h: 52px;
+  --h-ctl: 26px;   /* 버튼·셀렉트 */
+  --h-chip: 20px;
+  --h-row: 27px;   /* 표·도구 행 리듬 */
+  --w-panel: 340px; /* 우측 패널(≥1400px) */
+
+  /* 그림자 — 경계는 선이 담당. 그림자는 띄운 면에만, 3단계면 충분 */
+  --shadow-1: 0 1px 1px rgba(16,20,24,.04);
+  --shadow-2: 0 3px 10px -4px rgba(16,20,24,.16);
+  --shadow-3: 0 14px 34px -14px rgba(16,20,24,.28);
+
+  /* z-index — 층은 5개면 끝난다 */
+  --z-sticky: 10;   /* 표 헤더 */
+  --z-hdr: 100;     /* 상단 바 */
+  --z-panel: 200;   /* 드롭다운·툴팁 */
+  --z-overlay: 300; /* 모달 */
+  --z-toast: 400;
+
+  /* 전환 — 상태 변화만. 장식 없음 */
+  --t-1: 90ms;
+  --t-2: 160ms;
+  --t-3: 280ms;
+  --ease: cubic-bezier(.2,.7,.3,1);
+  --spin-dur: 900ms;
+}
+
+/* ────────────────────────────────────────────────────────────────────────
+   2. 토큰 · 다크
+   라이트의 반전이 아니다: 바탕은 더 어둡게, 의미색은 L↑ C↓ (저휘도에서
+   채도를 유지하면 번들거린다), 옅은 면은 별도로 어둡게 설계했다.
+   두 블록은 값이 동일해야 한다 — 수정 시 함께 고칠 것.
+   ──────────────────────────────────────────────────────────────────────── */
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+
+    --bg:           #101214;   /* 순흑이 아닌 짙은 청회색 — 몇 시간 띄워도 경계가 남는다 */
+    --panel:        #191b1e;   /* 바탕보다 한 단계 위 */
+    --panel-2:      #222629;
+    --panel-3:      #15181b;
+    --line:         #32363a;
+    --line-soft:    #272a2e;
+    --line-strong:  #43484e;
+    --row-alt:      #1d2024;
+    --code-bg:      #14171a;
+
+    --ink:          #e7eaed;   /* 14.2:1 */
+    --ink-dim:      #9fa4a9;   /* 6.8:1 */
+    --ink-faint:    #898e94;   /* 5.2:1 */
+    --ink-inv:      #101214;
+
+    --accent:       #72c6ca;   /* 8.7:1 */
+    --accent-hover: #93dbdf;
+    --accent-bg:    #182b2c;
+    --accent-line:  #1e4c4e;
+    --accent-ring:  #163f41;
+    --on-accent:    #0d1c1d;   /* 어두운 글자를 얹는 청록 — 흰색은 2.0:1로 실패 */
+
+    --ok:           #7ac38a;
+    --ok-bg:        #1b2b1f;
+    --ok-line:      #2a4d32;
+
+    --warn:         #e1b466;
+    --warn-bg:      #2f2516;
+    --warn-line:    #55401d;
+
+    --bad:          #be96a6;
+    --bad-bg:       #251e20;
+    --bad-line:     #3b2f34;
+
+    --danger:       #b64340;   /* panel 대비 3.17:1 — 배너가 면으로 보이는 하한 */
+    --danger-hover: #bd4845;
+    --on-danger:    #ffffff;
+
+    --up:           #f67c7b;   /* 6.5:1 — 라이트보다 밝게, 채도는 낮춰 번들임 방지 */
+    --down:         #77aff7;   /* 7.6:1 — 상승과 하락의 명도차를 줄여 동등하게 읽히게 */
+
+    --shadow-1: 0 1px 1px rgba(0,0,0,.35);
+    --shadow-2: 0 3px 12px -4px rgba(0,0,0,.55);
+    --shadow-3: 0 16px 40px -16px rgba(0,0,0,.7);
+  }
+}
+/* 수동 다크 토글 — 위 블록과 값 동일 */
+:root[data-theme="dark"]{
+  color-scheme: dark;
+
+  --bg:           #101214;
+  --panel:        #191b1e;
+  --panel-2:      #222629;
+  --panel-3:      #15181b;
+  --line:         #32363a;
+  --line-soft:    #272a2e;
+  --line-strong:  #43484e;
+  --row-alt:      #1d2024;
+  --code-bg:      #14171a;
+
+  --ink:          #e7eaed;
+  --ink-dim:      #9fa4a9;
+  --ink-faint:    #898e94;
+  --ink-inv:      #101214;
+
+  --accent:       #72c6ca;
+  --accent-hover: #93dbdf;
+  --accent-bg:    #182b2c;
+  --accent-line:  #1e4c4e;
+  --accent-ring:  #163f41;
+  --on-accent:    #0d1c1d;
+
+  --ok:           #7ac38a;
+  --ok-bg:        #1b2b1f;
+  --ok-line:      #2a4d32;
+
+  --warn:         #e1b466;
+  --warn-bg:      #2f2516;
+  --warn-line:    #55401d;
+
+  --bad:          #be96a6;
+  --bad-bg:       #251e20;
+  --bad-line:     #3b2f34;
+
+  --danger:       #b64340;
+  --danger-hover: #bd4845;
+  --on-danger:    #ffffff;
+
+  --up:           #f67c7b;
+  --down:         #77aff7;
+
+  --shadow-1: 0 1px 1px rgba(0,0,0,.35);
+  --shadow-2: 0 3px 12px -4px rgba(0,0,0,.55);
+  --shadow-3: 0 16px 40px -16px rgba(0,0,0,.7);
+}
+
+/* ────────────────────────────────────────────────────────────────────────
+   3. 베이스
+   ──────────────────────────────────────────────────────────────────────── */
+*,*::before,*::after{ box-sizing: border-box; }
+html{ -webkit-text-size-adjust: 100%; }
+body{
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: var(--fs-13);
+  line-height: var(--lh-body);
+  overflow-x: hidden;                 /* 가로 스크롤은 표 컨테이너가 담당 */
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+::selection{ background: var(--accent-bg); color: var(--ink); }
+:focus-visible{
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--r-1);
+}
+/* 숫자는 언제나 고정폭 숫자 — 열이 흔들리면 표를 못 읽는다 */
+body{ font-variant-numeric: tabular-nums; }
+code,pre,kbd,samp{ font-variant-numeric: normal; }
+hr{ border: 0; border-top: 1px solid var(--line); margin: var(--sp-5) 0; }
+::placeholder{ color: var(--ink-faint); opacity: 1; }
+
+/* 스크롤바 — 좁고 조용하게 */
+*{ scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+::-webkit-scrollbar{ width: 9px; height: 9px; }
+::-webkit-scrollbar-track{ background: transparent; }
+::-webkit-scrollbar-thumb{ background: var(--line-strong); border-radius: var(--r-full); }
+::-webkit-scrollbar-thumb:hover{ background: var(--ink-faint); }
+
+/* 유틸 */
+.muted{ color: var(--ink-dim); }
+.faint{ color: var(--ink-faint); }
+.up{ color: var(--up); }
+.down{ color: var(--down); }
+.num{ font-variant-numeric: tabular-nums; }
+.mono{ font-family: var(--font-mono); }
+.spacer{ flex: 1 1 auto; min-width: 0; }
+.sr-only{
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.arw{ font-size: .82em; }   /* ▲▼ — 색이 아니라 기호가 1차 신호 */
+.scrollx{ overflow-x: auto; overscroll-behavior-x: contain; }
+.scrolly{ overflow-y: auto; overscroll-behavior-y: contain; }
+
+/* ────────────────────────────────────────────────────────────────────────
+   4. 레이아웃
+   ──────────────────────────────────────────────────────────────────────── */
+.app{ display: flex; flex-direction: column; height: 100dvh; overflow: hidden; }
+
+header.hdr{
+  position: sticky; top: 0; z-index: var(--z-hdr);
+  display: flex; align-items: center; gap: var(--sp-4);
+  height: var(--hdr-h); flex: none;
+  padding: 0 var(--sp-6);
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  box-shadow: var(--shadow-1);
+}
+.hdr .brand{
+  display: flex; align-items: baseline; gap: var(--sp-3);
+  font-size: var(--fs-14); font-weight: var(--fw-semi);
+  letter-spacing: var(--ls-tight); white-space: nowrap;
+}
+.hdr .mark{
+  width: 17px; height: 17px; flex: none;
+  display: grid; place-items: center;
+  border-radius: var(--r-1);
+  background: var(--ink); color: var(--bg);
+  font-family: var(--font-mono); font-size: 9px;
+  font-weight: var(--fw-bold); letter-spacing: -.02em;
+}
+.hdr .brand .env{
+  font-family: var(--font-mono); font-size: var(--fs-11);
+  font-weight: var(--fw-med); letter-spacing: var(--ls-wide);
+  text-transform: uppercase; color: var(--ink-faint);
+}
+.hdr .acct{
+  font-family: var(--font-mono); font-size: var(--fs-11);
+  color: var(--ink-faint); letter-spacing: .02em;
+}
+.hdr .sep{ width: 1px; height: 18px; background: var(--line); flex: none; }
+.hdr .model{
+  font-family: var(--font-mono); font-size: var(--fs-11);
+  color: var(--ink-dim); max-width: 22ch;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+/* 주문 권한은 상단 가장자리에도 상시 표시 — 칩이 스크롤로 밀려도 상태가 남는다 */
+[data-orders="dry"]  .hdr{ box-shadow: var(--shadow-1), inset 0 -2px 0 var(--warn); }
+[data-orders="live"] .hdr{ box-shadow: var(--shadow-1), inset 0 -2px 0 var(--danger); }
+
+.layout{
+  display: grid; grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-5);
+  padding: var(--sp-5) var(--sp-6) var(--sp-6);
+  flex: 1 1 auto; min-height: 0;
+  width: 100%; max-width: 2000px; margin: 0 auto;
+  align-items: stretch;
+}
+.layout > .main{
+  display: flex; flex-direction: column; min-width: 0; min-height: 0;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--r-3);
+  overflow: hidden;
+}
+.layout > .side{
+  display: flex; flex-direction: column; gap: var(--sp-4);
+  min-width: 0; min-height: 0;
+  overflow-y: auto; overscroll-behavior-y: contain;
+}
+@media (min-width: 1000px){
+  .layout{ grid-template-columns: minmax(0, 1fr) 300px; }
+}
+@media (min-width: 1400px){
+  .layout{ grid-template-columns: minmax(0, 1fr) var(--w-panel); gap: var(--sp-6); }
+}
+@media (max-width: 640px){
+  .layout{ padding: var(--sp-3); gap: var(--sp-3); }
+  header.hdr{ gap: var(--sp-3); padding: 0 var(--sp-4); overflow-x: auto; }
+}
+
+/* 대화 스크롤 영역 */
+.body{
+  flex: 1 1 auto; min-height: 0;
+  overflow-y: auto; overscroll-behavior-y: contain;
+  padding: var(--sp-5) var(--sp-6);
+  display: flex; flex-direction: column;
+  gap: var(--gap-turn);
+  scroll-padding-bottom: var(--sp-8);
+}
+/* 카드는 내용만큼만 — flex 압축 방지(표·카드가 잘려 보이는 원인) */
+.body > *, .layout > .side > *{ flex: 0 0 auto; }
+
+/* 카드 */
+.card{
+  display: flex; flex-direction: column; min-width: 0;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--r-3);
+  overflow: hidden;
+}
+.card > h2{
+  display: flex; align-items: center; gap: var(--sp-4);
+  margin: 0; height: 34px; flex: none;
+  padding: 0 var(--sp-4) 0 var(--sp-5);
+  font-size: var(--fs-12); font-weight: var(--fw-semi);
+  letter-spacing: .015em; color: var(--ink);
+  border-bottom: 1px solid var(--line-soft);
+  background: var(--panel);
+}
+.card > h2 .meta{
+  font-family: var(--font-mono); font-size: var(--fs-11);
+  font-weight: var(--fw-reg); color: var(--ink-faint);
+}
+.card > .cbody{ padding: var(--sp-4) var(--sp-5) var(--pad-card); min-width: 0; }
+.card > .cbody.p0{ padding: 0; }
+
+/* 배너 — 두 종류는 '면'부터 다르다: 위험=솔리드 채움, 주의=옅은 면+테두리 */
+.banner{
+  display: flex; align-items: center; gap: var(--sp-4);
+  padding: 8px var(--sp-5);
+  font-size: var(--fs-13); line-height: 1.45;
+  border-radius: var(--r-3);
+  min-height: 34px;
+}
+.banner .sym{
+  font-family: var(--font-mono); font-size: var(--fs-12);
+  font-weight: var(--fw-bold); flex: none;
+}
+.banner .aside{ font-size: var(--fs-12); opacity: .8; white-space: nowrap; }
+.banner.danger{
+  background: var(--danger); color: var(--on-danger);
+  font-weight: var(--fw-semi); letter-spacing: .005em;
+  border: 1px solid var(--danger);
+}
+.banner.danger .sym{ letter-spacing: 0; }
+.banner.danger .aside{ font-weight: var(--fw-reg); opacity: .85; }
+.banner.warn{
+  background: var(--warn-bg); color: var(--ink);
+  border: 1px solid var(--warn-line);
+}
+.banner.warn .sym{ color: var(--warn); }
+.banner.warn .aside{ color: var(--ink-dim); opacity: 1; }
+/* 중립 — '주문 차단' 같은 '정상적 기본값'. 경고색을 쓰면 warn이 무력해진다 */
+.banner.info{
+  background: var(--panel-2); color: var(--ink-dim);
+  border: 1px solid var(--line);
+}
+.banner.info .sym{ color: var(--ink-faint); }
+.banner.info .aside{ color: var(--ink-faint); }
+
+/* ────────────────────────────────────────────────────────────────────────
+   5. 컴포넌트
+   ──────────────────────────────────────────────────────────────────────── */
+
+/* 5.1 칩 · 점 · 태그 ---------------------------------------------------- */
+.chip{
+  display: inline-flex; align-items: center; gap: 5px;
+  height: var(--h-chip); padding: 0 7px;
+  border: 1px solid var(--line); border-radius: var(--r-2);
+  background: var(--panel-2); color: var(--ink-dim);
+  font-size: var(--fs-12); line-height: 1; white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.chip.ok  { background: var(--ok-bg);   border-color: var(--ok-line);   color: var(--ok); }
+.chip.warn{ background: var(--warn-bg); border-color: var(--warn-line); color: var(--warn); }
+.chip.bad { background: var(--bad-bg);  border-color: var(--bad-line);  color: var(--bad); }
+
+.dot{
+  display: inline-block; width: 6px; height: 6px; flex: none;
+  border-radius: var(--r-full); background: var(--ink-faint);
+}
+.dot.on{ background: var(--ok); }
+.dot.off{ background: var(--ink-faint); }
+.dot.hot{
+  background: var(--bad);
+  box-shadow: 0 0 0 3px var(--bad-bg);
+  animation: dot-breathe 2.8s var(--ease) infinite;
+}
+@keyframes dot-breathe{ 0%,100%{ opacity: 1; } 50%{ opacity: .45; } }
+
+.tag{
+  display: inline-flex; align-items: center; gap: 3px;
+  height: 18px; padding: 0 5px;
+  border: 1px solid var(--line); border-radius: var(--r-1);
+  background: var(--panel); color: var(--ink-dim);
+  font-family: var(--font-mono); font-size: var(--fs-11);
+  line-height: 1; letter-spacing: -.01em; white-space: nowrap;
+}
+.tag.money{
+  background: var(--warn-bg); border-color: var(--warn-line);
+  color: var(--warn); font-weight: var(--fw-med);
+}
+
+/* 5.2 주문 권한 3단계 — 강도가 다르면 '면적'도 달라야 한다 -------------- */
+.order-chip{
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 22px; padding: 0 9px 0 7px;
+  border: 1px solid transparent; border-radius: var(--r-2);
+  font-size: var(--fs-12); line-height: 1;
+  white-space: nowrap; letter-spacing: .01em;
+}
+/* 1단계: 차단 — 조용함. 무채색, 테두리만 */
+.order-chip.blocked{
+  background: transparent; border-color: var(--line);
+  color: var(--ink-faint); font-weight: var(--fw-reg);
+}
+/* 2단계: DRY-RUN — 주의. 옅은 면 + 색 테두리 */
+.order-chip.dry{
+  background: var(--warn-bg); border-color: var(--warn-line);
+  color: var(--warn); font-weight: var(--fw-semi);
+}
+/* 3단계: 실주문 — 최고 강도. 솔리드 채움 + 굵은 글자 */
+.order-chip.live{
+  background: var(--danger); border-color: var(--danger);
+  color: var(--on-danger); font-weight: var(--fw-bold);
+  letter-spacing: .02em;
+}
+.order-chip .dot{ width: 5px; height: 5px; }
+
+/* 5.3 버튼 · 셀렉트 · 입력 ---------------------------------------------- */
+button{
+  appearance: none; display: inline-flex; align-items: center; justify-content: center;
+  gap: 5px; height: var(--h-ctl); padding: 0 var(--sp-4);
+  border: 1px solid var(--line); border-radius: var(--r-2);
+  background: var(--panel); color: var(--ink);
+  font: inherit; font-size: var(--fs-12); line-height: 1;
+  white-space: nowrap; cursor: pointer;
+  transition: background var(--t-1) var(--ease),
+              border-color var(--t-1) var(--ease),
+              color var(--t-1) var(--ease);
+}
+button:hover{ background: var(--panel-2); border-color: var(--line-strong); }
+button:active{ background: var(--panel-3); }
+button.primary{
+  background: var(--accent); border-color: var(--accent);
+  color: var(--on-accent); font-weight: var(--fw-semi);
+}
+button.primary:hover{ background: var(--accent-hover); border-color: var(--accent-hover); }
+button.stop{
+  background: var(--bad-bg); border-color: var(--bad-line); color: var(--bad);
+  font-weight: var(--fw-med);
+}
+button.stop:hover{ background: var(--bad-bg); border-color: var(--bad); }
+button:disabled,
+button[aria-disabled="true"]{
+  opacity: .45; cursor: not-allowed; background: var(--panel); border-color: var(--line);
+}
+button.icon{
+  width: 22px; height: 22px; padding: 0;
+  border-color: transparent; background: transparent; color: var(--ink-faint);
+  font-size: var(--fs-13);
+}
+button.icon:hover{ background: var(--panel-2); border-color: var(--line); color: var(--ink); }
+
+select{
+  appearance: none; height: var(--h-ctl); padding: 0 22px 0 var(--sp-4);
+  border: 1px solid var(--line); border-radius: var(--r-2);
+  background-color: var(--panel-3); color: var(--ink);
+  font: inherit; font-size: var(--fs-12); line-height: 1; cursor: pointer;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--ink-faint) 50%),
+    linear-gradient(135deg, var(--ink-faint) 50%, transparent 50%);
+  background-position: calc(100% - 12px) 47%, calc(100% - 8px) 47%;
+  background-size: 4px 4px, 4px 4px;
+  background-repeat: no-repeat;
+}
+select:hover{ border-color: var(--line-strong); }
+select:focus-visible{ outline: 2px solid var(--accent); outline-offset: 1px; }
+
+textarea{
+  display: block; width: 100%; min-height: 44px; max-height: 180px;
+  padding: 7px var(--sp-5);
+  border: 1px solid var(--line); border-radius: var(--r-2);
+  background: var(--panel-3); color: var(--ink);
+  font-family: var(--font-ui); font-size: var(--fs-13); line-height: var(--lh-body);
+  resize: none;      /* 자동 높이(autosize)를 쓰므로 핸들은 불필요 — 버튼과 겹친다 */
+  transition: border-color var(--t-1) var(--ease), box-shadow var(--t-1) var(--ease);
+}
+textarea:hover{ border-color: var(--line-strong); }
+textarea:focus{
+  outline: none; border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-ring);
+}
+
+/* 5.4 입력부 ------------------------------------------------------------ */
+.composer{
+  flex: none; padding: var(--sp-4) var(--sp-6) var(--sp-5);
+  background: var(--panel);
+  border-top: 1px solid var(--line);
+}
+.row{ display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; }
+.composer .row{ align-items: flex-end; flex-wrap: nowrap; gap: var(--sp-3); }
+.composer .row textarea{ flex: 1 1 0%; width: auto; min-width: 0; }
+.composer .row > button, .composer .row > .btns{ flex: 0 0 auto; }
+.composer .row > .btns{ flex-direction: row; gap: var(--sp-2); align-self: flex-end; }
+.composer .row > .btns button{ height: var(--h-ctl); }
+@media (max-width: 560px){
+  .composer .row{ flex-wrap: wrap; }
+  .composer .row textarea{ flex-basis: 100%; }
+}
+.hints{ display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-3); }
+.hint{
+  height: 22px; padding: 0 var(--sp-4);
+  border: 1px solid var(--line-soft); border-radius: var(--r-2);
+  background: transparent; color: var(--ink-faint);
+  font-size: var(--fs-12); font-weight: var(--fw-reg);
+  transition: color var(--t-1) var(--ease), border-color var(--t-1) var(--ease),
+              background var(--t-1) var(--ease);
+}
+.hint:hover{ color: var(--ink-dim); border-color: var(--line); background: var(--panel-2); }
+.hint:disabled{ opacity: .4; }
+
+/* 5.5 대화 턴 ----------------------------------------------------------- */
+.turn{
+  border: 1px solid var(--line); border-radius: var(--r-3);
+  background: var(--panel); overflow: hidden;
+}
+.turn .who{
+  display: flex; align-items: center; gap: var(--sp-3);
+  padding: 6px var(--sp-6) 0;
+  font-family: var(--font-mono); font-size: var(--fs-11);
+  letter-spacing: var(--ls-wide); color: var(--ink-faint);
+}
+.turn .who .stamp{ letter-spacing: 0; }
+.turn .content{ padding: var(--sp-2) var(--sp-6) var(--sp-5); min-width: 0; }
+.turn.user{
+  background: var(--panel-2); border-color: var(--line-soft);
+  max-width: min(760px, 88%);
+}
+.turn.user .content{
+  padding: var(--sp-2) var(--sp-5) var(--sp-4);
+  font-size: var(--fs-13); line-height: var(--lh-body);
+  white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.turn .foot{
+  display: flex; align-items: center; gap: var(--sp-4);
+  padding: 5px var(--sp-6);
+  border-top: 1px solid var(--line-soft);
+  background: var(--panel-2);
+  font-family: var(--font-mono); font-size: var(--fs-11);
+  color: var(--ink-faint);
+}
+
+/* 진행 표시 */
+.progress{
+  display: flex; align-items: center; gap: 7px;
+  padding: var(--sp-2) 0 var(--sp-3);
+  font-size: var(--fs-12); color: var(--ink-dim);
+}
+.progress .el{ font-family: var(--font-mono); color: var(--ink-faint); }
+.spin{
+  display: inline-block; width: 10px; height: 10px; flex: none;
+  border: 1.5px solid var(--accent-line); border-top-color: var(--accent);
+  border-radius: var(--r-full);
+  animation: spin var(--spin-dur) linear infinite;
+}
+@keyframes spin{ to{ transform: rotate(360deg); } }
+
+/* 도구 호출 행 — 20줄이 쌓여도 리듬이 유지되게
+   이름 열을 고정폭으로 둔다: 행마다 열이 달라지면 세로 스캔이 깨진다 */
+.ev{
+  display: grid;
+  grid-template-columns: 12px 140px minmax(0, 1fr) auto;
+  gap: 0 var(--sp-4);
+  align-items: baseline;
+  padding: 4px var(--sp-4) 4px 0;
+  font-size: var(--fs-12);
+  line-height: 1.5;
+}
+.ev + .ev{ border-top: 1px solid var(--line-soft); }
+.ev .sym{
+  font-size: 10px; line-height: 1.7; text-align: center;
+  color: var(--ink-faint); flex: none;
+}
+.ev .nm{
+  font-family: var(--font-mono); font-size: var(--fs-12);
+  color: var(--ink); letter-spacing: -.01em; white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis;
+}
+.ev .args{
+  color: var(--ink-dim); font-size: var(--fs-12);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.ev .ms{
+  font-family: var(--font-mono); font-size: var(--fs-11);
+  color: var(--ink-faint); text-align: right; white-space: nowrap;
+}
+.ev .err{
+  grid-column: 2 / -1; margin-top: 2px;
+  color: var(--bad); font-size: var(--fs-12);
+  white-space: normal; overflow-wrap: anywhere;
+}
+/* 실패 — 배경 톤으로 구분, 메시지는 줄바꿈 허용 */
+.ev.fail{ background: var(--bad-bg); }
+.ev.fail .sym{ color: var(--bad); }
+.ev.fail .ms{ color: var(--bad); opacity: .8; }
+.ev.fail .args{ white-space: normal; overflow: visible; }
+/* 주문 계열 — 성공/실패와 별개 축. 왼쪽 레일이 '돈'을 표시한다
+   border 대신 inset shadow — 레일이 생겨도 텍스트 x축이 밀리지 않는다 */
+.ev.money{
+  box-shadow: inset 3px 0 0 var(--warn);
+  background: var(--warn-bg);
+}
+.ev.money .nm{ font-weight: var(--fw-semi); }
+.ev.money .ms{ color: var(--warn); }
+.ev.money.fail{ box-shadow: inset 3px 0 0 var(--bad); background: var(--bad-bg); }
+.ev.money.fail .ms{ color: var(--bad); }
+
+/* 좁은 화면: 도구명과 인자를 두 줄로 */
+@media (max-width: 720px){
+  .ev{ grid-template-columns: 12px minmax(0, 1fr) auto; row-gap: 1px; }
+  .ev .sym{ grid-area: 1 / 1; }
+  .ev .nm{ grid-area: 1 / 2; }
+  .ev .ms{ grid-area: 1 / 3; }
+  .ev .args{ grid-area: 2 / 2 / 3 / 4; white-space: normal; overflow: visible; }
+  .ev .err{ grid-area: 3 / 2 / 4 / 4; }
+}
+
+/* 모델 추론 요약 — 기본 닫힘 */
+details.think{
+  margin: var(--sp-3) 0 var(--sp-4);
+  border: 1px solid var(--line-soft); border-radius: var(--r-2);
+  background: var(--panel-3);
+}
+details.think > summary{
+  display: flex; align-items: center; gap: 6px;
+  padding: 4px var(--sp-4);
+  font-size: var(--fs-12); color: var(--ink-dim);
+  cursor: pointer; list-style: none; user-select: none;
+}
+details.think > summary::-webkit-details-marker{ display: none; }
+details.think > summary::before{
+  content: "▸"; font-size: 8px; color: var(--ink-faint);
+  transition: transform var(--t-1) var(--ease);
+}
+details.think[open] > summary{ border-bottom: 1px solid var(--line-soft); }
+details.think[open] > summary::before{ transform: rotate(90deg); }
+details.think > summary:hover{ color: var(--ink); }
+.think-body{
+  padding: var(--sp-3) var(--sp-4) var(--sp-4);
+  font-size: var(--fs-12); line-height: var(--lh-md);
+  color: var(--ink-dim);
+}
+.think-body p{ margin: 0 0 6px; }
+.think-body p:last-child{ margin: 0; }
+
+/* 5.6 마크다운 본문 ----------------------------------------------------- */
+.md{
+  font-size: var(--fs-13); line-height: var(--lh-md);
+  color: var(--ink); overflow-wrap: anywhere;
+}
+.md > :first-child{ margin-top: 0; }
+.md > :last-child{ margin-bottom: 0; }
+.md h3{
+  margin: var(--sp-7) 0 var(--sp-3);
+  font-size: var(--fs-14); font-weight: var(--fw-semi);
+  line-height: var(--lh-tight); letter-spacing: var(--ls-tight);
+  color: var(--ink);
+}
+.md h3:first-child{ margin-top: 0; }
+.md h4{
+  margin: var(--sp-6) 0 var(--sp-2);
+  font-size: var(--fs-13); font-weight: var(--fw-semi); color: var(--ink-dim);
+}
+.md p{ margin: 0 0 var(--sp-4); }
+.md strong{ font-weight: var(--fw-semi); color: var(--ink); }
+.md em{ font-style: italic; color: var(--ink-dim); }
+.md a{ color: var(--accent); text-underline-offset: 2px; }
+.md ul, .md ol{ margin: 0 0 var(--sp-4); padding-left: 17px; }
+.md li{ margin: 2px 0; }
+.md li::marker{ color: var(--ink-faint); }
+.md hr{ margin: var(--sp-6) 0; }
+.md code{
+  font-family: var(--font-mono); font-size: .92em;
+  padding: 1px 4px; border: 1px solid var(--line-soft); border-radius: var(--r-1);
+  background: var(--code-bg); color: var(--ink);
+}
+.md pre{
+  margin: 0 0 var(--sp-4); padding: var(--sp-4) var(--sp-5);
+  border: 1px solid var(--line-soft); border-radius: var(--r-2);
+  background: var(--code-bg);
+  overflow-x: auto; font-size: var(--fs-12); line-height: 1.6;
+}
+.md pre code{ padding: 0; border: 0; background: none; font-size: inherit; }
+
+/* 표 — 스크롤 컨테이너는 .tbl. body는 절대 가로로 늘지 않는다 */
+.tbl{
+  margin: 0 0 var(--sp-5);
+  overflow-x: auto; overscroll-behavior-x: contain;
+  border: 1px solid var(--line); border-radius: var(--r-2);
+  background: var(--panel);
+}
+.md table, table.dt{
+  width: 100%; border-collapse: collapse;
+  font-size: var(--fs-12); line-height: 1.42;
+  table-layout: auto;              /* 행 수가 많으면 문자 열이 늘어난다 */
+}
+/* 행이 20개를 넘는 표에만 .tall — 스크롤 박스 안에서 헤더가 따라온다 */
+.tbl.tall{ max-height: 340px; overflow-y: auto; }
+.tbl.tall thead th{ position: sticky; top: 0; z-index: var(--z-sticky); }
+.md thead th, table.dt thead th{
+  padding: 6px var(--pad-cell-x);
+  background: var(--panel-2); color: var(--ink-dim);
+  font-size: var(--fs-11); font-weight: var(--fw-semi);
+  letter-spacing: .02em; text-align: left; white-space: nowrap;
+  border-bottom: 1px solid var(--line-strong);
+}
+.md tbody td, table.dt tbody td{
+  padding: var(--pad-cell-y) var(--pad-cell-x);
+  border-bottom: 1px solid var(--line-soft);
+  vertical-align: baseline;
+}
+.md tbody tr:last-child td, table.dt tbody tr:last-child td{ border-bottom: 0; }
+.md tbody tr:nth-child(even), table.dt tbody tr:nth-child(even){ background: var(--row-alt); }
+.md tbody tr:hover, table.dt tbody tr:hover{ background: var(--panel-2); }
+/* 숫자 열: 우측 정렬 + 고정폭 숫자 + 최소 폭. 문자 열이 남는 폭을 가져간다.
+   (width:1%는 축소 요청 — 표 전체 폭은 100%로 유지된다) */
+.md th.num, .md td.num, table.dt th.num, table.dt td.num{
+  text-align: right; white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  width: 1%;
+}
+/* 마지막 문자가 붙는 열(판정·비고)은 왼쪽에 여백을 줘 숫자와 분리 */
+.md tbody td:last-child:not(.num), .md thead th:last-child:not(.num){ padding-left: var(--sp-5); }
+.md thead th.num{ text-align: right; }
+.md table caption, table.dt caption{
+  caption-side: top; text-align: left;
+  padding: 0 0 var(--sp-2); font-size: var(--fs-11); color: var(--ink-faint);
+}
+
+/* 5.7 우측 패널 데이터 ------------------------------------------------- */
+table.kv{
+  width: 100%; border-collapse: collapse;
+  font-size: var(--fs-12);
+}
+table.kv th, table.kv td{
+  padding: 4px 0;
+  border-bottom: 1px solid var(--line-soft);
+  vertical-align: baseline;
+}
+table.kv tr:last-child th, table.kv tr:last-child td{ border-bottom: 0; }
+table.kv th{
+  text-align: left; font-weight: var(--fw-reg);
+  color: var(--ink-dim); white-space: nowrap; padding-right: var(--sp-4);
+}
+table.kv td{
+  text-align: right; color: var(--ink);
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+table.kv td.strong{ font-weight: var(--fw-semi); }
+table.kv tr.total th, table.kv tr.total td{
+  border-top: 1px solid var(--line);
+  border-bottom: 0;
+  padding-top: 6px;
+  color: var(--ink); font-weight: var(--fw-semi);
+}
+table.kv td .unit{ color: var(--ink-faint); font-weight: var(--fw-reg); margin-left: 2px; }
+
+table.hold{
+  width: 100%; border-collapse: collapse;
+  font-size: var(--fs-12);
+}
+table.hold thead th{
+  padding: 0 0 var(--sp-2);
+  font-size: var(--fs-11); font-weight: var(--fw-semi);
+  color: var(--ink-faint); text-align: left; white-space: nowrap;
+  border-bottom: 1px solid var(--line-soft);
+}
+table.hold thead th.n{ text-align: right; }
+table.hold td{
+  padding: 5px 0;
+  border-bottom: 1px solid var(--line-soft);
+  vertical-align: top;
+}
+table.hold tr:last-child td{ border-bottom: 0; }
+table.hold .sn{
+  display: block; font-weight: var(--fw-med); color: var(--ink);
+  line-height: 1.35; white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis; max-width: 11ch;
+}
+table.hold .sc{
+  display: block; font-family: var(--font-mono);
+  font-size: var(--fs-11); color: var(--ink-faint); line-height: 1.45;
+}
+table.hold td.n{
+  text-align: right; white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  padding-left: var(--sp-4);
+}
+
+/* 저널 한 줄 */
+.jrow{
+  display: grid; grid-template-columns: 38px 92px minmax(0, 1fr);
+  gap: var(--sp-3); align-items: baseline;
+  min-height: calc(var(--h-row) - 9px);
+  padding: 3px 0;
+  font-size: var(--fs-12); line-height: 1.45;
+  border-bottom: 1px solid var(--line-soft);
+}
+.jrow .t{
+  font-family: var(--font-mono); font-size: var(--fs-11);
+  color: var(--ink-faint);
+}
+.jrow .e{
+  font-family: var(--font-mono); font-size: var(--fs-11);
+  color: var(--ink-dim); letter-spacing: -.01em;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.jrow .d{
+  color: var(--ink); overflow: hidden;
+  text-overflow: ellipsis; white-space: nowrap;
+}
+.jrow.risk .e{ color: var(--bad); }
+.jrow.money .e{ color: var(--warn); font-weight: var(--fw-med); }
+.jrow:hover{ background: var(--panel-2); }
+
+/* 저널 스크롤 — 100줄 이상 쌓여도 페이지가 아니라 이 상자만 스크롤된다 */
+.jlist{
+  max-height: 268px; overflow-y: auto; overscroll-behavior-y: contain;
+  padding: var(--sp-2) var(--sp-4) var(--sp-3);
+}
+
+/* 탭 */
+.tabs{
+  display: flex; gap: 0; padding: 0 var(--sp-4);
+  border-bottom: 1px solid var(--line-soft);
+}
+.tabs button{
+  height: calc(var(--h-ctl) - 2px); padding: 0 var(--sp-4);
+  border: 0; border-bottom: 2px solid transparent; border-radius: 0;
+  background: transparent; color: var(--ink-faint);
+  font-size: var(--fs-12); margin-bottom: -1px;
+}
+.tabs button:hover{ background: transparent; color: var(--ink-dim); border-color: var(--line); }
+.tabs button[aria-selected="true"]{
+  color: var(--ink); border-bottom-color: var(--accent); font-weight: var(--fw-semi);
+}
+.tabs .count{
+  font-family: var(--font-mono); font-size: var(--fs-11);
+  color: var(--ink-faint); margin-left: 3px;
+}
+
+/* 도구 목록 — 22개가 한 카드에. 주문 계열만 색으로 분리 */
+.toollist{ display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-2); }
+.tlgroup{
+  display: flex; align-items: center; gap: var(--sp-3);
+  margin: var(--sp-4) 0 var(--sp-3);
+  font-size: var(--fs-11); color: var(--ink-faint);
+}
+.tlgroup:first-child{ margin-top: 0; }
+.tlgroup::after{ content: ""; flex: 1 1 auto; height: 1px; background: var(--line-soft); }
+.tlgroup b{ font-weight: var(--fw-semi); color: var(--ink-dim); font-variant-numeric: tabular-nums; }
+
+/* ────────────────────────────────────────────────────────────────────────
+   모션 최소화 — 상태를 알리는 회전만 남기고 감속
+   ──────────────────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{ transition-duration: 1ms !important; }
+  .dot.hot{ animation: none; }
+  .spin{ animation-duration: 2.4s; }
+}</style>
+<style>
+  /* 앱 전용 — 시스템에 없는 화면 단위 규칙만 */
+  .hdr .prov{ display: flex; align-items: center; gap: var(--sp-2); }
+  .hdr .prov select{ height: 24px; font-size: var(--fs-11); }
+  .hdr .model-chip{
+    font-family: var(--font-mono); font-size: var(--fs-11);
+    color: var(--ink-dim); max-width: 18ch;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    padding: 0 6px; height: 20px; display: inline-flex; align-items: center;
+    border: 1px solid var(--line-soft); border-radius: var(--r-1);
+    background: var(--panel-3);
+  }
+  /* 주문 권한 칩은 클릭 가능 — 상태 전환 */
+  .order-chip{ cursor: pointer; user-select: none; }
+  .order-chip:hover{ filter: brightness(1.06); }
+  .order-chip:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
+  .chip.act{ cursor: pointer; }
+  .chip.act:hover{ border-color: var(--line-strong); color: var(--ink); }
+
+  /* 대화 */
+  .body{ gap: var(--sp-5); }
+  .turn .who .stamp{ margin-left: auto; }
+  .turn .who{ gap: var(--sp-3); }
+  .turn .who .lbl{ letter-spacing: var(--ls-wide); }
+  .evs{ margin: var(--sp-2) 0 var(--sp-3); }
+  .evs.flush{ margin-bottom: 0; }
+  .turn.pending .content{ padding-bottom: var(--sp-4); }
+  .caret{
+    display: inline-block; width: 6px; height: 13px;
+    background: var(--accent); vertical-align: -2px;
+    animation: caret 1.1s steps(2) infinite;
+  }
+  @keyframes caret{ 0%,100%{opacity:1} 50%{opacity:0} }
+  .md.streaming > *:last-child::after{ content: ""; }
+
+  /* 입력 */
+  .composer .row{ gap: var(--sp-3); }
+  .composer .btns{ display: flex; flex-direction: column; gap: var(--sp-1); flex: none; }
+  .composer .btns button{ height: 23px; padding: 0 var(--sp-4); font-size: var(--fs-12); }
+  .composer .meter{
+    font-family: var(--font-mono); font-size: var(--fs-11);
+    color: var(--ink-faint); white-space: nowrap;
+  }
+  .composer .meter b{ color: var(--ink-dim); font-weight: var(--fw-med); }
+
+  /* 사이드 */
+  .side .card > .cbody{ padding: var(--sp-4) var(--sp-5); }
+  .side .grow{ flex: 1 1 auto; min-height: 200px; }
+  .jlist{ max-height: none; flex: 1 1 auto; }
+  .tabpane{ display: none; }
+  .tabpane.on{ display: block; }
+  .toolwrap{ padding: var(--sp-4) var(--sp-5); }
+
+  /* 토스트 */
+  .toast{
+    position: fixed; bottom: var(--sp-7); right: var(--sp-7);
+    z-index: var(--z-toast);
+    display: flex; align-items: center; gap: var(--sp-4);
+    padding: 7px var(--sp-5);
+    background: var(--panel); border: 1px solid var(--line);
+    border-radius: var(--r-3); box-shadow: var(--shadow-2);
+    font-size: var(--fs-12); color: var(--ink);
+    opacity: 0; transform: translateY(6px);
+    transition: opacity var(--t-2) var(--ease), transform var(--t-2) var(--ease);
+    pointer-events: none;
+  }
+  .toast.on{ opacity: 1; transform: none; }
+
+  /* 좁은 화면: 사이드 스택 */
+  @media (max-width: 999px){
+    .app{ height: auto; min-height: 100dvh; overflow: visible; }
+    .layout{ grid-template-columns: minmax(0,1fr); }
+    .main{ min-height: 60dvh; }
+    .side{ overflow: visible; }
+    .body{ max-height: none; }
+  }
+</style>
+</head>
+<body data-orders="live">
+
+<div class="app">
+  <header class="hdr">
+    <div class="brand">
+      <span class="mark">K</span>
+      <span>한국주식 에이전트</span>
+      <span class="env" id="env">real</span>
+    </div>
+    <span class="acct">1234****-01</span>
+    <span class="sep"></span>
+
+    <span class="chip" id="mktChip"><span class="dot on"></span>장중 <span class="faint" id="mktT">09:41</span></span>
+    <span class="chip act" id="dbChip" title="다시 확인"><span class="dot on"></span>DB 연결</span>
+    <span class="order-chip live" id="orderChip" role="button" tabindex="0"
+          title="클릭하여 주문 권한 전환"><span class="dot" style="background:currentColor"></span><span id="orderLbl">실주문 가능</span></span>
+
+    <span class="spacer"></span>
+
+    <div class="prov">
+      <select id="prov" aria-label="LLM 공급자">
+        <option value="claude">claude</option>
+        <option value="ollama">ollama</option>
+        <option value="mock">mock</option>
+      </select>
+      <span class="model-chip" id="modelChip">claude-sonnet-4.5</span>
+    </div>
+    <button id="themeBtn" title="라이트/다크" aria-label="테마 전환">◐</button>
+    <button id="resetBtn">문맥 초기화</button>
+  </header>
+
+  <div id="bannerHost"></div>
+
+  <div class="layout">
+    <div class="main">
+      <div class="body" id="conv" aria-live="polite"></div>
+
+      <div class="composer">
+        <div class="row">
+          <textarea id="input" rows="1" placeholder="질문을 입력하세요 · Ctrl+Enter 전송"></textarea>
+          <div class="btns">
+            <button class="stop" id="stopBtn" disabled>중단</button>
+            <button class="primary" id="sendBtn">전송 <span class="faint" style="font-weight:400">⏎</span></button>
+          </div>
+        </div>
+        <div class="row" style="margin-top:var(--sp-3)">
+          <select id="maxTurns" aria-label="최대 턴">
+            <option value="4">최대 4턴</option>
+            <option value="8">최대 8턴</option>
+            <option value="12">최대 12턴</option>
+          </select>
+          <span class="meter" id="meter">대기</span>
+          <span class="spacer"></span>
+          <span class="composer-hint" style="font-family:var(--font-mono);font-size:var(--fs-11);color:var(--ink-faint)">Ctrl+Enter</span>
+        </div>
+        <div class="hints" id="hints"></div>
+      </div>
+    </div>
+
+    <div class="side">
+      <section class="card">
+        <h2>계좌 <span class="meta" id="acctStamp">09:41</span><span class="spacer"></span>
+          <button class="icon" data-refresh title="새로고침">↻</button></h2>
+        <div class="cbody">
+          <table class="kv">
+            <tr><th>총평가금액</th><td class="strong">48,326,500원</td></tr>
+            <tr><th>주문가능현금</th><td>12,480,000원</td></tr>
+            <tr><th>평가손익</th><td><span class="up">+1,284,300원 <span class="arw">▲</span> +2.73%</span></td></tr>
+            <tr><th>당일손익</th><td><span class="down">-312,400원 <span class="arw">▼</span> -0.64%</span></td></tr>
+          </table>
+          <table class="hold" style="margin-top:var(--sp-5)">
+            <thead><tr><th>보유종목</th><th class="n">수량</th><th class="n">평가금액</th><th class="n">손익률</th></tr></thead>
+            <tbody id="holdBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>리스크 한도 <span class="meta">config.yaml</span><span class="spacer"></span>
+          <button class="icon" data-refresh title="새로고침">↻</button></h2>
+        <div class="cbody">
+          <table class="kv">
+            <tr><th>단일주문 최대</th><td>1,000,000원</td></tr>
+            <tr><th>종목당 한도</th><td>3,000,000원</td></tr>
+            <tr><th>일일 상한</th><td>5,000,000원</td></tr>
+            <tr><th>최대 보유종목</th><td>5종목</td></tr>
+            <tr><th>일손실 한도</th><td class="down">-300,000원</td></tr>
+            <tr><th>시장가 허용</th><td><span class="chip bad" style="height:18px">불가</span></td></tr>
+            <tr><th>허용목록</th><td>12종목</td></tr>
+            <tr><th>장중 제한</th><td>09:05~15:20</td></tr>
+          </table>
+          <div style="padding-top:var(--sp-3);font-size:var(--fs-11);color:var(--ink-faint)">
+            마지막 변경 12-08 22:14 · 읽기 전용
+          </div>
+        </div>
+      </section>
+
+      <section class="card grow" style="min-height:0">
+        <h2>기록<span class="spacer"></span><button class="icon" data-refresh title="새로고침">↻</button></h2>
+        <div class="tabs" role="tablist">
+          <button role="tab" aria-selected="true" data-tab="journal">저널 <span class="count" id="jCount">0</span></button>
+          <button role="tab" aria-selected="false" data-tab="tools">도구 <span class="count">22</span></button>
+        </div>
+        <div class="jlist tabpane on" id="pane-journal" role="tabpanel"></div>
+        <div class="toolwrap tabpane" id="pane-tools" role="tabpanel"></div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>/* ══════════════════════════════════════════════════════════════════
+   한국주식 에이전트 — 동작 프로토타입
+   실제 API 없이 에이전트 턴을 시뮬레이션한다. 상태는 localStorage 유지.
+   ══════════════════════════════════════════════════════════════════ */
+(function () {
+  'use strict';
+
+  var root = document.documentElement;
+  var $ = function (s, el) { return (el || document).querySelector(s); };
+  var $$ = function (s, el) { return [].slice.call((el || document).querySelectorAll(s)); };
+
+  /* ── 숫자 포맷 (한국 관례) ─────────────────────────────── */
+  function won(n) { return Math.round(n).toLocaleString('ko-KR'); }
+  function pct(n) { return (n > 0 ? '+' : '') + n.toFixed(2) + '%'; }
+  function signedWon(n) { return (n > 0 ? '+' : n < 0 ? '-' : '') + won(Math.abs(n)) + '원'; }
+  function arrow(n) { return n > 0 ? '▲' : n < 0 ? '▼' : ''; }
+  // 부호 + 숫자 + 삼각기호 — 색만으로 방향을 표시하지 않는다
+  function chan(n, rate) {
+    var cls = n > 0 ? 'up' : n < 0 ? 'down' : 'muted';
+    var s = signedWon(n) + ' <span class="arw">' + arrow(n) + '</span> ';
+    if (rate != null) s += pct(rate);
+    return '<span class="' + cls + '">' + s.trim() + '</span>';
+  }
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+
+  /* ── 상태 ─────────────────────────────────────────────── */
+  var LS = 'kagent.v1';
+  var S = {
+    theme: 'dark',
+    orders: 'live',
+    provider: 'claude',
+    turns: [],          // {role:'user'|'agent', ...}
+    journal: [],
+    running: false,
+    maxTurns: 4
+  };
+  function save() {
+    try {
+      localStorage.setItem(LS, JSON.stringify({
+        theme: S.theme, orders: S.orders, provider: S.provider,
+        turns: S.turns, journal: S.journal, maxTurns: S.maxTurns
+      }));
+    } catch (e) {}
+  }
+  function load() {
+    try {
+      var raw = localStorage.getItem(LS);
+      if (!raw) return false;
+      var o = JSON.parse(raw);
+      Object.keys(o).forEach(function (k) { if (o[k] != null) S[k] = o[k]; });
+      return true;
+    } catch (e) { return false; }
+  }
+
+  /* ── 주문 권한 3단계 ───────────────────────────────────── */
+  var ORDER = {
+    blocked: {
+      cls: 'order-chip blocked', label: '주문 차단', body: 'blocked',
+      banner: { tone: 'info', sym: '·', text: '주문 API가 호출되지 않습니다. 모든 주문 요청은 거부됩니다.', aside: '클릭하여 DRY-RUN' }
+    },
+    dry: {
+      cls: 'order-chip dry', label: 'DRY-RUN', body: 'dry',
+      banner: { tone: 'warn', sym: '~', text: '<b>검증 모드입니다.</b> 리스크 한도는 실제로 검사하지만 주문은 전송되지 않습니다.', aside: '클릭하여 실주문' }
+    },
+    live: {
+      cls: 'order-chip live', label: '실주문 가능', body: 'live',
+      banner: { tone: 'danger', sym: '!', text: '<b>실주문이 켜져 있습니다.</b> 리스크 한도를 통과한 주문이 실제 계좌로 전송됩니다.', aside: '클릭하여 해제' }
+    }
+  };
+  var ORDER_NEXT = { blocked: 'dry', dry: 'live', live: 'blocked' };
+
+  function renderOrder() {
+    var st = ORDER[S.orders];
+    var chip = $('#orderChip');
+    chip.className = st.cls;
+    chip.innerHTML = '<span class="dot" style="background:currentColor"></span><span id="orderLbl">' + st.label + '</span>';
+    document.body.dataset.orders = st.body;
+    var b = st.banner;
+    $('#bannerHost').innerHTML =
+      '<div class="banner ' + b.tone + '" role="' + (b.tone === 'danger' ? 'alert' : 'status') + '"' +
+      ' style="border-radius:0;border-width:0 0 1px">' +
+      '<span class="sym">' + b.sym + '</span><span>' + b.text + '</span>' +
+      '<span class="spacer"></span><span class="aside">' + b.aside + '</span></div>';
+  }
+  function cycleOrder() {
+    S.orders = ORDER_NEXT[S.orders];
+    renderOrder(); save();
+    log(ORDER[S.orders].label === '실주문 가능' ? 'ORDER_LIVE' : 'ORDER_' + S.orders.toUpperCase(),
+        '주문 권한 → ' + ORDER[S.orders].label, S.orders === 'live' ? 'risk' : '');
+    toast('주문 권한: ' + ORDER[S.orders].label + (S.orders === 'live' ? ' — 실제 주문이 나갑니다' : ''));
+  }
+
+  /* ── 테마 ─────────────────────────────────────────────── */
+  function applyTheme() { root.setAttribute('data-theme', S.theme); }
+  function toggleTheme() { S.theme = S.theme === 'dark' ? 'light' : 'dark'; applyTheme(); save(); }
+
+  /* ── 저널 ─────────────────────────────────────────────── */
+  function nowHM() {
+    var d = new Date();
+    return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  }
+  function log(event, detail, kind) {
+    S.journal.unshift({ t: nowHM(), e: event, d: detail, k: kind || '' });
+    if (S.journal.length > 220) S.journal.length = 220;
+    renderJournal(); save();
+  }
+  function renderJournal() {
+    var pane = $('#pane-journal');
+    pane.innerHTML = S.journal.map(function (r) {
+      return '<div class="jrow' + (r.k ? ' ' + r.k : '') + '">' +
+        '<span class="t">' + r.t + '</span>' +
+        '<span class="e">' + esc(r.e) + '</span>' +
+        '<span class="d" title="' + esc(r.d) + '">' + esc(r.d) + '</span></div>';
+    }).join('');
+    $('#jCount').textContent = S.journal.length;
+  }
+
+  /* ── 도구 목록 ────────────────────────────────────────── */
+  var TOOLS_READ = ['quote_price','quote_batch','bars_daily','bars_intraday','ind_rsi','ind_macd','ind_bb','ind_ma',
+    'ind_atr','ind_vol','db_query','db_schema','news_search','report_fetch','analyze_technical','analyze_fundamental',
+    'portfolio_read','account_balance','risk_check','journal_write'];
+  var TOOLS_ORDER = ['order_submit','order_cancel'];
+  function renderTools() {
+    var pane = $('#pane-tools');
+    function tags(list, money) {
+      return '<div class="toollist">' + list.map(function (t) {
+        return '<span class="tag' + (money ? ' money' : '') + '">' + t + '</span>';
+      }).join('') + '</div>';
+    }
+    pane.innerHTML =
+      '<div class="tlgroup"><b>조회 · ' + TOOLS_READ.length + '</b></div>' + tags(TOOLS_READ) +
+      '<div class="tlgroup"><b>주문 · ' + TOOLS_ORDER.length + '</b></div>' + tags(TOOLS_ORDER, true);
+  }
+
+  /* ── 보유종목 ─────────────────────────────────────────── */
+  var HOLD = [
+    { n: '삼성전자', c: '005930', q: 42, v: 7820400, r: 3.12 },
+    { n: 'SK하이닉스', c: '000660', q: 18, v: 3906000, r: 1.44 },
+    { n: 'NAVER', c: '035420', q: 25, v: 4487500, r: -2.57 },
+    { n: '현대차', c: '005380', q: 16, v: 3368000, r: -0.88 },
+    { n: '카카오', c: '035720', q: 80, v: 2984000, r: 0.62 }
+  ];
+  function renderHold() {
+    $('#holdBody').innerHTML = HOLD.map(function (h) {
+      var cls = h.r > 0 ? 'up' : h.r < 0 ? 'down' : 'muted';
+      return '<tr><td><span class="sn">' + h.n + '</span><span class="sc">' + h.c + '</span></td>' +
+        '<td class="n">' + h.q + '</td>' +
+        '<td class="n">' + won(h.v) + '</td>' +
+        '<td class="n ' + cls + '">' + pct(h.r) + '</td></tr>';
+    }).join('');
+  }
+
+  /* ── 마크다운 (모델이 내는 요소만) ────────────────────── */
+  function md(src) {
+    var lines = String(src).replace(/\r/g, '').split('\n');
+    var out = [], i = 0;
+
+    function inline(s) {
+      s = esc(s);
+      s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
+      s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+      s = s.replace(/(^|\s)\*([^*\n]+)\*/g, '$1<em>$2</em>');
+      return s;
+    }
+    function isTableRow(l) { return /^\s*\|/.test(l); }
+    function cells(l) {
+      return l.trim().replace(/^\||\|$/g, '').split('|').map(function (c) { return c.trim(); });
+    }
+
+    while (i < lines.length) {
+      var l = lines[i];
+
+      if (!l.trim()) { i++; continue; }
+
+      // 제목
+      var h = l.match(/^(#{1,6})\s+(.*)$/);
+      if (h) {
+        var lv = Math.min(4, h[1].length);
+        out.push('<h' + (lv < 3 ? 3 : lv) + '>' + inline(h[2]) + '</h' + (lv < 3 ? 3 : lv) + '>');
+        i++; continue;
+      }
+      // 수평선
+      if (/^\s*(-{3,}|\*{3,})\s*$/.test(l)) { out.push('<hr>'); i++; continue; }
+
+      // 코드 블록
+      if (/^\s*```/.test(l)) {
+        var buf = [];
+        i++;
+        while (i < lines.length && !/^\s*```/.test(lines[i])) { buf.push(lines[i]); i++; }
+        i++;
+        out.push('<pre><code>' + esc(buf.join('\n')) + '</code></pre>');
+        continue;
+      }
+
+      // 표
+      if (isTableRow(l) && i + 1 < lines.length && /^[\s|:-]+$/.test(lines[i + 1]) && isTableRow(lines[i + 1])) {
+        var head = cells(l), align = cells(lines[i + 1]);
+        i += 2;
+        var body = [];
+        while (i < lines.length && isTableRow(lines[i])) { body.push(cells(lines[i])); i++; }
+        // 숫자 열 판정: 헤더 또는 셀 다수가 숫자
+        var numCol = head.map(function (_, c) {
+          var hits = body.filter(function (r) {
+            return /^[-+₩]?[\d,]+(\.\d+)?\s*(원|%|배)?$/.test((r[c] || '').replace(/\s/g, ''));
+          }).length;
+          return body.length && hits / body.length >= 0.6;
+        });
+        var t = '<div class="tbl"><table><thead><tr>';
+        head.forEach(function (c, ci) {
+          t += '<th' + (numCol[ci] || /^num$/.test(align[ci]) ? ' class="num"' : '') + '>' + inline(c) + '</th>';
+        });
+        t += '</tr></thead><tbody>';
+        body.forEach(function (r) {
+          t += '<tr>';
+          head.forEach(function (_, ci) {
+            var v = r[ci] == null ? '' : r[ci];
+            var cls = numCol[ci] ? ' class="num"' : '';
+            // 부호가 있는 비율/금액은 의미색을 입힌다 (부호는 그대로 남는다)
+            var colored = v;
+            if (/^[+-][\d,]+(\.\d+)?\s*%$/.test(v.replace(/\s/g, ''))) {
+              colored = '<span class="' + (v.trim()[0] === '+' ? 'up' : 'down') + '">' + inline(v) + '</span>';
+              t += '<td' + cls + '>' + colored + '</td>';
+              return;
+            }
+            t += '<td' + cls + '>' + inline(v) + '</td>';
+          });
+          t += '</tr>';
+        });
+        t += '</tbody></table></div>';
+        out.push(t);
+        continue;
+      }
+
+      // 목록
+      var ul = /^\s*[-*]\s+/, ol = /^\s*\d+\.\s+/;
+      if (ul.test(l) || ol.test(l)) {
+        var ordered = ol.test(l), items = [];
+        while (i < lines.length && (ul.test(lines[i]) || ol.test(lines[i]))) {
+          items.push(lines[i].replace(ol, '').replace(ul, ''));
+          i++;
+        }
+        out.push('<' + (ordered ? 'ol' : 'ul') + '>' + items.map(function (it) {
+          return '<li>' + inline(it) + '</li>';
+        }).join('') + '</' + (ordered ? 'ol' : 'ul') + '>');
+        continue;
+      }
+
+      // 문단
+      var p = [];
+      while (i < lines.length && lines[i].trim() && !/^(#{1,6}\s|```|\s*[-*]\s|\s*\d+\.\s|\s*\|)/.test(lines[i]) && !/^\s*(-{3,})\s*$/.test(lines[i])) {
+        p.push(lines[i]); i++;
+      }
+      if (p.length) out.push('<p>' + inline(p.join(' ')) + '</p>');
+      else i++;
+    }
+    return out.join('');
+  }
+
+  /* ── 시나리오 ─────────────────────────────────────────── */
+  // 각 단계: {tool, args, ms, state:'ok'|'fail', money:bool, err}
+  var SCEN = [
+    {
+      key: 'analyze',
+      steps: [
+        { tool: 'quote_batch', args: '["005930","000660","035420"]', ms: 420 },
+        { tool: 'bars_daily', args: '005930 · 120거래일', ms: 1180 },
+        { tool: 'ind_rsi', args: '005930 period=14', ms: 260 },
+        { tool: 'ind_macd', args: '005930 fast=12 slow=26 signal=9', ms: 300 },
+        { tool: 'db_query', args: "SELECT ... FROM daily_bars WHERE code='005930' AND ts >= '2024-01-01'", ms: 8000, state: 'fail',
+          err: 'psycopg2.OperationalError: statement_timeout 8000ms 초과. 상위 도구가 90일로 축소해 재조회함.' },
+        { tool: 'db_query', args: "code='005930' · 90일 · 재시도 2/3", ms: 340, retry: true },
+        { tool: 'risk_check', args: 'side=buy 005930 qty=10 px=186200', ms: 90 }
+      ],
+      think: '현재가와 일봉 흐름을 먼저 확인하고 20일선 대비 위치로 눌림 여부를 판단한다. 지표는 RSI·MACD 두 개만 본다. 주문 전에 risk_check로 단일주문 한도를 확인해야 하고, 10주 × 186,200원 = 1,862,000원이면 한도 1,000,000원을 넘을 것이다.',
+      answer:
+        '### 삼성전자 (005930) — 눌림목 판정\n\n' +
+        '**현재가 186,200원**, 전일 대비 +4,300원 ▲ +2.35%. 거래량은 20일 평균의 1.8배로 붙었고, 20일선(181,400원) 위에서 지지 중입니다.\n\n' +
+        '| 항목 | 값 | 20일 평균 | 판정 |\n|---|---:|---:|---|\n' +
+        '| 현재가 | 186,200원 | 179,850원 | — |\n' +
+        '| 등락률 | +2.35% | — | 상승 |\n' +
+        '| RSI(14) | 44.62 | 51.30 | 중립 하단 |\n' +
+        '| MACD | -412 | -388 | 약한 음전 |\n' +
+        '| 거래량 | 12,480,000 | 6,930,000 | 1.80배 |\n' +
+        '| ATR(14) | 4,980원 | 4,120원 | 변동 확대 |\n\n' +
+        '### 판단\n\n' +
+        '- **눌림목이라 보기 어렵습니다.** 20일선 위 +2.6%로 이미 이탈했고, RSI는 44로 과매도가 아닙니다.\n' +
+        '- 거래량이 평균의 1.8배 — 돌파 성격이지 조정이 아닙니다.\n' +
+        '- 당일 손익이 -312,400원인 상태에서 추격 매수는 권하지 않습니다.\n\n' +
+        '*한도 내로 줄이면 최대 5주(931,000원)까지 가능합니다.* 진행할까요?'
+    },
+    {
+      key: 'order',
+      steps: [
+        { tool: 'risk_check', args: 'side=buy 005930 qty=5 px=186200', ms: 90 },
+        { tool: 'order_submit', args: '005930 매수 5주 지정가 186,200원', ms: 640, money: true }
+      ],
+      think: '5주로 줄이면 931,000원으로 단일주문 한도 안에 들어온다. 지정가로 접수한다.',
+      answer: '주문이 접수되었습니다. **주문번호 0000117057**, 미체결 상태입니다.\n\n' +
+        '| 항목 | 값 |\n|---|---:|\n| 종목 | 005930 삼성전자 |\n| 구분 | 매수 · 지정가 |\n| 수량 | 5주 |\n| 주문가 | 186,200원 |\n| 주문금액 | 931,000원 |\n| 상태 | 접수 (미체결) |',
+      journal: [{ e: 'ORDER_SUBMIT', d: '005930 매수 5주 186,200 접수', k: 'money' }]
+    },
+    {
+      key: 'reject',
+      steps: [
+        { tool: 'risk_check', args: 'side=buy 005930 qty=10 px=186200', ms: 88 },
+        { tool: 'order_submit', args: '005930 매수 10주 지정가 186,200원', ms: 210, money: true, state: 'fail',
+          err: '거부: 단일주문 한도 초과 — 1,862,000원 > 1,000,000원. 주문은 전송되지 않았습니다.' }
+      ],
+      think: '한도를 넘는 주문이다. order_submit이 거부할 것을 예상하지만 사용자가 직접 요청했으므로 실제로 시도하고 결과를 보고한다.',
+      answer: '주문이 **거부**되었습니다.\n\n```\n{"ok": false, "code": "LIMIT_SINGLE_ORDER",\n "detail": {"requested": 1862000, "limit": 1000000}}\n```\n\n최대 **5주(931,000원)**까지 가능합니다.',
+      journal: [{ e: 'ORDER_REJECT', d: '단일주문 한도 초과 1,862,000', k: 'risk' }]
+    },
+    {
+      key: 'balanced',
+      steps: [
+        { tool: 'portfolio_read', args: 'fields=all', ms: 180 },
+        { tool: 'quote_batch', args: '["005930","000660","035420","005380","035720"]', ms: 480 },
+        { tool: 'analyze_technical', args: '5종목 · 일봉 60일', ms: 2140 }
+      ],
+      think: '보유 5종목의 평가손익과 기술적 위치를 함께 본다. 손실 종목이 한도에 얼마나 걸려 있는지가 핵심.',
+      answer: '### 보유종목 점검\n\n' +
+        '총평가 **48,326,500원**, 평가손익 +1,284,300원(+2.73%). 당일은 -312,400원(-0.64%)으로 반대로 가 있습니다.\n\n' +
+        '| 종목 | 평가금액 | 손익률 | 판정 |\n|---|---:|---:|---|\n' +
+        '| 삼성전자 | 7,820,400원 | +3.12% | 20일선 위 |\n' +
+        '| SK하이닉스 | 3,906,000원 | +1.44% | 횡보 |\n' +
+        '| NAVER | 4,487,500원 | -2.57% | 20일선 이탈 |\n' +
+        '| 현대차 | 3,368,000원 | -0.88% | 지지 |\n' +
+        '| 카카오 | 2,984,000원 | +0.62% | 약한 반등 |\n\n' +
+        '- **NAVER만 20일선을 이탈**했습니다. 손실률 -2.57%는 일손실 한도(-300,000원)의 약 25%를 이미 쓰고 있습니다.\n' +
+        '- 나머지 4종목은 추세 훼손 없음.\n\n' +
+        '오늘 추가 매수는 신규 종목으로 가지 않고 현금 12,480,000원을 지키는 편이 낫습니다.'
+    }
+  ];
+
+  /* ── 렌더링: 대화 ─────────────────────────────────────── */
+  function turnEl(t) {
+    var d = document.createElement('div');
+    d.className = 'turn' + (t.role === 'user' ? ' user' : '');
+    return d;
+  }
+
+  function renderConv() {
+    var conv = $('#conv');
+    conv.innerHTML = '';
+    S.turns.forEach(function (t) {
+      var d = turnEl(t);
+      if (t.role === 'user') {
+        d.innerHTML = '<div class="who"><span class="lbl">USER</span><span class="stamp">' + t.time + '</span></div>' +
+          '<div class="content">' + esc(t.text) + '</div>';
+      } else {
+        d.innerHTML =
+          '<div class="who"><span class="lbl">AGENT</span><span class="stamp">' + t.time + '</span></div>' +
+          '<div class="content">' +
+            (t.think ? '<details class="think"><summary>추론 요약 · ' + (t.thinkLen || 0) + ' 토큰</summary><div class="think-body"><p>' + esc(t.think) + '</p></div></details>' : '') +
+            (t.steps && t.steps.length ? '<div class="evs">' + t.steps.map(evHTML).join('') + '</div>' : '') +
+            '<div class="md">' + md(t.answer || '') + '</div>' +
+          '</div>' +
+          (t.foot ? '<div class="foot"><span>' + t.foot + '</span></div>' : '');
+      }
+      conv.appendChild(d);
+    });
+    conv.scrollTop = conv.scrollHeight;
+  }
+
+  function evHTML(s) {
+    var cls = 'ev' + (s.state === 'fail' ? ' fail' : '') + (s.money ? ' money' : '');
+    var sym = s.state === 'fail' ? '✗' : (s.retry ? '↻' : '✓');
+    var ms = s.ms >= 1000 ? (s.ms / 1000).toFixed(1) + 's' : s.ms + 'ms';
+    return '<div class="' + cls + '">' +
+      '<span class="sym">' + sym + '</span>' +
+      '<span class="nm">' + esc(s.tool) + '</span>' +
+      '<span class="args" title="' + esc(s.args) + '">' + esc(s.args) + '</span>' +
+      '<span class="ms">' + ms + '</span>' +
+      (s.err ? '<span class="err">' + esc(s.err) + '</span>' : '') +
+      '</div>';
+  }
+
+  /* ── 스트리밍 ─────────────────────────────────────────── */
+  var runToken = 0;
+
+  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
+  async function runTurn(userText, scenKey) {
+    var scen = SCEN.filter(function (s) { return s.key === scenKey; })[0] || SCEN[0];
+    var my = ++runToken;
+    S.running = true;
+    $('#sendBtn').disabled = true;
+    $('#stopBtn').disabled = false;
+    $('#input').disabled = true;
+    $('#meter').innerHTML = '<b>0.0s</b> 경과';
+    log('TURN_START', '"' + userText.slice(0, 32) + (userText.length > 32 ? '…' : '') + '"');
+
+    var turn = { role: 'agent', time: nowHM(), steps: [], answer: '', think: scen.think,
+      thinkLen: 640 + Math.floor(Math.random() * 400), foot: '' };
+    S.turns.push(turn);
+
+    var conv = $('#conv');
+    var el = turnEl(turn);
+    el.className += ' pending';
+    el.innerHTML =
+      '<div class="who"><span class="lbl">AGENT</span><span class="stamp">' + turn.time + '</span></div>' +
+      '<div class="content">' +
+        '<div class="progress"><span class="spin"></span><span>도구 실행 중</span>' +
+        '<span class="el">0.0s</span><span class="spacer"></span>' +
+        '<span class="faint tool-count">0 / ' + scen.steps.length + '</span></div>' +
+        '<div class="evs"></div>' +
+      '</div>';
+    conv.appendChild(el);
+    conv.scrollTop = conv.scrollHeight;
+
+    var t0 = Date.now();
+    var timer = setInterval(function () {
+      if (my !== runToken) return clearInterval(timer);
+      var s = ((Date.now() - t0) / 1000).toFixed(1) + 's';
+      var e = $('.progress .el', el);
+      if (e) e.textContent = s;
+      $('#meter').innerHTML = '<b>' + s + '</b> 경과';
+    }, 100);
+
+    var evsHost = $('.evs', el);
+    for (var i = 0; i < scen.steps.length; i++) {
+      if (my !== runToken) { clearInterval(timer); return; }
+      var st = scen.steps[i];
+      // 도구 호출이 '시작'되는 것을 먼저 보여준다 (응답 지연의 정직한 표현)
+      var ph = document.createElement('div');
+      ph.className = 'ev running-step';
+      ph.innerHTML = '<span class="sym"><span class="spin" style="width:8px;height:8px"></span></span>' +
+        '<span class="nm">' + esc(st.tool) + '</span>' +
+        '<span class="args">' + esc(st.args) + '</span><span class="ms">—</span>';
+      evsHost.appendChild(ph);
+      conv.scrollTop = conv.scrollHeight;
+      await sleep(Math.min(st.ms, 760) + 120);
+      if (my !== runToken) { clearInterval(timer); return; }
+
+      ph.outerHTML = evHTML(st);
+      turn.steps.push(st);
+      log(st.money ? (st.state === 'fail' ? 'ORDER_REJECT' : 'ORDER_SUBMIT') : (st.state === 'fail' ? 'TOOL_FAIL' : 'TOOL_OK'),
+        st.tool + ' · ' + (st.ms >= 1000 ? (st.ms / 1000).toFixed(1) + 's' : st.ms + 'ms'),
+        st.money ? (st.state === 'fail' ? 'risk' : 'money') : '');
+      var c = $('.tool-count', el);
+      if (c) c.textContent = (i + 1) + ' / ' + scen.steps.length;
+      conv.scrollTop = conv.scrollHeight;
+      if (st.state === 'fail') await sleep(180);
+    }
+
+    if (my !== runToken) { clearInterval(timer); return; }
+
+    // 최종 답변 스트리밍
+    $('.progress', el).innerHTML = '<span class="spin"></span><span>답변 작성 중</span><span class="el"></span>';
+    var mdc = document.createElement('div');
+    mdc.className = 'md streaming';
+    mdc.style.marginTop = 'var(--sp-5)';
+    $('.content', el).appendChild(mdc);
+
+    var full = scen.answer, shown = '';
+    var chunks = full.split(/(?=[\s\n])/);
+    for (var k = 0; k < chunks.length; k++) {
+      if (my !== runToken) { clearInterval(timer); return; }
+      shown += chunks[k];
+      // 문장 단위로 렌더 (마크다운이 깨지지 않게 8청크마다)
+      if (k % 6 === 0 || k === chunks.length - 1) {
+        mdc.innerHTML = md(shown) + '<span class="caret"></span>';
+        conv.scrollTop = conv.scrollHeight;
+      }
+      await sleep(6);
+    }
+    clearInterval(timer);
+    if (my !== runToken) return;
+
+    var secs = (Date.now() - t0) / 1000;
+    turn.answer = full;
+    turn.foot = S.turns.filter(function (t) { return t.role === 'agent'; }).length + '턴 · 도구 ' +
+      scen.steps.length + '회 · 토큰 in=' + (18000 + Math.floor(Math.random() * 8000)).toLocaleString('ko-KR') +
+      ' out=' + (900 + Math.floor(Math.random() * 700)).toLocaleString('ko-KR') +
+      ' · ' + secs.toFixed(1) + 's';
+
+    if (scen.journal) scen.journal.forEach(function (j) { log(j.e, j.d, j.k); });
+
+    renderConv();
+    finishRun();
+  }
+
+  function finishRun() {
+    S.running = false;
+    $('#sendBtn').disabled = false;
+    $('#stopBtn').disabled = true;
+    $('#input').disabled = false;
+    $('#input').focus();
+    $('#meter').textContent = '대기';
+    save();
+  }
+
+  function stopRun() {
+    runToken++;
+    if (S.turns.length) {
+      var last = S.turns[S.turns.length - 1];
+      if (last.role === 'agent' && !last.foot) {
+        last.answer = (last.answer || '') + '\n\n*(중단됨)*';
+      }
+    }
+    renderConv(); finishRun();
+    log('TURN_STOP', '사용자 중단', 'risk');
+    toast('중단했습니다');
+  }
+
+  /* ── 질문 라우팅 ──────────────────────────────────────── */
+  function route(q) {
+    var s = q.replace(/\s/g, '');
+    if (/10주|10株|열주/.test(s) && /(사|매수|주문|넣)/.test(s)) return 'reject';
+    if (/(5주|다섯주|줄여|축소)/.test(s) && /(사|매수|주문|넣|줄)/.test(s)) return 'order';
+    if (/손익|평가|점검|보유/.test(s)) return 'balanced';
+    if (/주문|매수|매도|사줘|팔아/.test(s)) return 'reject';
+    return 'analyze';
+  }
+
+  var HINTS = [
+    { label: '오늘 시황 요약', q: '오늘 시황 요약해줘' },
+    { label: '보유종목 손익 점검', q: '보유종목 손익 점검해줘' },
+    { label: '005930 지금 눌림인가?', q: '삼성전자 지금 눌림목인지 확인해줘' },
+    { label: '10주 매수 가능?', q: '삼성전자 10주 사줘' },
+    { label: '리스크 한도 여유', q: '리스크 한도 여유 얼마야' }
+  ];
+
+  /* ── 토스트 ───────────────────────────────────────────── */
+  var toastT;
+  function toast(msg) {
+    var el = $('#toast');
+    el.innerHTML = '<span class="dot hot"></span><span>' + esc(msg) + '</span>';
+    el.classList.add('on');
+    clearTimeout(toastT);
+    toastT = setTimeout(function () { el.classList.remove('on'); }, 2600);
+  }
+
+  /* ── 전송 ─────────────────────────────────────────────── */
+  function send(text) {
+    if (S.running) return;
+    text = (text != null ? text : $('#input').value).trim();
+    if (!text) return;
+    $('#input').value = '';
+    autoGrow();
+
+    var agentTurns = S.turns.filter(function (t) { return t.role === 'agent'; }).length;
+    if (agentTurns >= S.maxTurns) {
+      toast('최대 ' + S.maxTurns + '턴에 도달했습니다. 문맥을 초기화하세요.');
+      return;
+    }
+    if (S.orders === 'blocked' && /(사|매수|매도|주문|팔)/.test(text)) {
+      toast('주문 차단 상태입니다 — 주문 도구는 호출되지 않습니다');
+    }
+
+    S.turns.push({ role: 'user', time: nowHM(), text: text });
+    renderConv();
+    runTurn(text, route(text));
+  }
+
+  /* ── 초기 데이터 ──────────────────────────────────────── */
+  function seed() {
+    var today = new Date();
+    var base = [
+      ['09:42', 'SESSION_INIT', '모델 claude-sonnet-4.5 · 최대 4턴', ''],
+      ['09:44', 'MKT_OPEN', '정규장 개장 확인 · 09:00', ''],
+      ['09:46', 'QUOTE_OK', 'KIS 실시간 스트림 연결', ''],
+      ['09:51', 'TOOL_OK', 'portfolio_read 5종목 · 180ms', ''],
+      ['09:58', 'DB_TIMEOUT', 'db_query 8.0s 초과 → 90일 축소', ''],
+      ['10:03', 'RISK_PASS', '005930 qty=10 한도 외 항목 통과', 'risk'],
+      ['10:04', 'ORDER_REJECT', '단일주문 한도 초과 1,862,000', 'risk'],
+      ['10:11', 'TOOL_OK', 'analyze_technical 5종목 · 2.1s', ''],
+      ['10:18', 'CONFIG_RELOAD', 'risk.yaml 재적재 · 변경 없음', ''],
+      ['10:24', 'QUOTE_OK', '시세 60초 지연 감지 → 재구독', ''],
+      ['10:31', 'JOURNAL_OK', '저널 128행 flush', '']
+    ];
+    S.journal = base.map(function (r) { return { t: r[0], e: r[1], d: r[2], k: r[3] }; });
+  }
+
+  /* ── textarea 자동 높이 ───────────────────────────────── */
+  function autoGrow() {
+    var t = $('#input');
+    t.style.height = 'auto';
+    t.style.height = Math.min(t.scrollHeight, 180) + 'px';
+  }
+
+  /* ── 이벤트 ───────────────────────────────────────────── */
+  function bind() {
+    $('#sendBtn').addEventListener('click', function () { send(); });
+    $('#stopBtn').addEventListener('click', stopRun);
+    $('#input').addEventListener('input', autoGrow);
+    $('#input').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); send(); }
+    });
+    $('#orderChip').addEventListener('click', cycleOrder);
+    $('#orderChip').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); cycleOrder(); }
+    });
+    $('#themeBtn').addEventListener('click', toggleTheme);
+    $('#resetBtn').addEventListener('click', function () {
+      S.turns = [];
+      runToken++;
+      renderConv(); finishRun(); save();
+      log('CONTEXT_RESET', '문맥 초기화 실행');
+      toast('문맥을 초기화했습니다');
+    });
+    $('#prov').addEventListener('change', function (e) {
+      S.provider = e.target.value;
+      var models = { claude: 'claude-sonnet-4.5', ollama: 'qwen2.5:14b', mock: 'mock-agent-1' };
+      $('#modelChip').textContent = models[S.provider];
+      log('PROVIDER_SET', S.provider + ' · ' + models[S.provider]);
+      save();
+      toast('공급자: ' + S.provider);
+    });
+    $('#maxTurns').addEventListener('change', function (e) {
+      S.maxTurns = +e.target.value; save();
+    });
+    $$('[data-tab]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        $$('[data-tab]').forEach(function (x) { x.setAttribute('aria-selected', String(x === b)); });
+        $$('.tabpane').forEach(function (p) { p.classList.remove('on'); });
+        $('#pane-' + b.dataset.tab).classList.add('on');
+      });
+    });
+    $$('[data-refresh]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        b.animate && b.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(360deg)' }],
+          { duration: 420, easing: 'cubic-bezier(.2,.7,.3,1)' });
+        $('#acctStamp').textContent = nowHM();
+        log('PANEL_REFRESH', '카드 수동 새로고침');
+        toast('새로고침');
+      });
+    });
+    $('#hints').innerHTML = HINTS.map(function (h, i) {
+      return '<button class="hint" data-hint="' + i + '">' + esc(h.label) + '</button>';
+    }).join('');
+    $('#hints').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-hint]');
+      if (!b) return;
+      var h = HINTS[+b.dataset.hint];
+      $('#input').value = h.q;
+      autoGrow(); $('#input').focus();
+    });
+  }
+
+  /* ── 부트 ─────────────────────────────────────────────── */
+  function boot() {
+    var had = load();
+    if (!had) { S.theme = 'dark'; S.orders = 'live'; }
+    applyTheme();
+    renderOrder(); renderHold(); renderTools();
+    if (!S.journal.length) seed();
+    renderJournal();
+    if (!S.turns.length) {
+      S.turns = [{
+        role: 'user', time: '09:38',
+        text: '삼성전자 지금 상황 어때?\n오늘 눌림목인지 확인하고, 괜찮으면 10주만 사줘.'
+      }];
+    }
+    if (!S.turns.some(function (t) { return t.role === 'agent'; })) {
+      S.turns.push({
+        role: 'agent', time: '09:38',
+        think: SCEN[0].think, thinkLen: 812,
+        steps: SCEN[0].steps,
+        answer: SCEN[0].answer,
+        foot: '1턴 · 도구 7회 · 토큰 in=22,255 out=1,206'
+      });
+    }
+    renderConv();
+    bind();
+    if (!$('#input').value) autoGrow();
+    $('#maxTurns').value = String(S.maxTurns);
+    var models = { claude: 'claude-sonnet-4.5', ollama: 'qwen2.5:14b', mock: 'mock-agent-1' };
+    $('#modelChip').textContent = models[S.provider] || models.claude;
+    $('#prov').value = S.provider;
+  }
+
+  boot();
+})();
+</script>
+</body>
+</html>

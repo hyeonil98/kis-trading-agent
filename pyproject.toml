@@ -1,0 +1,40 @@
+[project]
+name = "kis-trading-agent"
+version = "0.1.0"
+description = "한국투자증권 Open API 기반 AI 트레이딩 에이전트"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = [
+    "anthropic>=0.69.0",
+    "requests>=2.32.0",
+    "PyYAML>=6.0",
+    "python-dotenv>=1.0.0",
+    "PyMySQL>=1.1.1",
+]
+
+
+
+[project.optional-dependencies]
+web = ["flask>=3.0"]
+dev = ["pytest>=8.0.0", "ruff>=0.6.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+filterwarnings = ["error::DeprecationWarning:agent.*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+# research/ 는 일회성 분석 스크립트라 앱 코드와 같은 규칙을 적용하지 않는다
+extend-exclude = ["research"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RET", "PLC", "BLE"]
+ignore = [
+    "E501",    # 줄 길이는 포매터가 본다
+    "SIM105",  # contextlib.suppress 강제는 가독성을 해치는 경우가 있다
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["BLE001", "PLC0415"]

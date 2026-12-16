@@ -1,0 +1,72 @@
+# ── 비밀값 ──────────────────────────────────────────
+# KIS 앱키·시크릿·계좌번호, LLM 키
+.env
+.env.*
+!.env.example
+# 인증서·키 파일, KIS 토큰 캐시 (기본은 ~/KIS/config 지만 혹시 복사해 둔 경우)
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.jks
+*.keystore
+id_rsa*
+id_ed25519*
+token_*.yaml
+.token_*.tmp
+# 이름만 봐도 비밀값인 파일
+secrets.*
+*secret*.json
+credentials*.json
+service-account*.json
+
+# ── 개인 매매 전략 (형식은 strategies.example/ 참고) ──
+# 맨 앞 / : 루트의 strategies/ 만 제외한다. 나중에 agent/strategies/ 같은 코드 폴더를 만들어도 영향 없음
+/strategies/
+
+# ── 거래 기록·로그 (판단 근거와 주문 내역이 들어 있음) ──
+logs/
+*.log
+
+# ── 개발 중 디버그 스크린샷 (계좌번호 일부 노출) ──
+design/shots/
+
+# ── 로컬 데이터 덤프 ──
+*.sql
+*.sqlite
+*.sqlite3
+*.db
+*.csv
+# research/ 가 finance_db 에서 통째로 떠 온 시세·수급 (pickle 은 열기만 해도 코드가 실행될 수 있다)
+*.pkl
+*.pickle
+*.parquet
+*.feather
+
+# ── Python ──
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+
+# ── 도구 캐시 ──
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# ── 개인 Claude 설정 (로컬 사용자 경로가 들어 있음) ──
+/project.manifest.json
+.claude/settings.local.json
+
+# ── 편집기·OS ──
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
